@@ -57,6 +57,15 @@ main{padding:18px 15px 26px;gap:18px}
 .nav-item.active{color:#f0d18b;background:#d6b16b14}
 @media(min-width:480px){.royal-stage{height:260px}.welcome{min-height:calc(100svh - 50px)}}
 
+
+/* Built-in opponent portrait gallery */
+.portrait-frame{width:100%;height:128px;overflow:hidden;border-radius:9px;margin:0 auto 9px;border:1px solid #c9a76677;background:#171d2c;box-shadow:0 8px 20px #0007}
+.portrait-art{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.04)}
+.tier-profiles .profile{flex:1 0 132px;max-width:calc(50% - 5px);padding:9px;background:linear-gradient(155deg,#202337,#111725);border:1px solid #8e795044;box-shadow:0 8px 18px #0004}
+.tier-profiles .profile:active{transform:scale(.98);border-color:var(--gold)}
+.tier-profiles .profile strong{color:#f4e6c8;letter-spacing:.02em}
+.tier-profiles .profile small{display:block;margin-top:4px;color:#c5b28e}
+.tier-card .avatar{width:58px;height:58px;border-radius:12px;background:linear-gradient(145deg,#423653,#19243a);box-shadow:inset 0 0 18px #d8b46a22}
 </style></head>
 <body><main>
 <section class="welcome" id="welcome">
@@ -117,7 +126,14 @@ const tiers=[
 ['GRAND MASTERS',['Gukesh','Virat','Asha','Nepol','Einstein','Ding Liren','Fabiano','Hikaru','Arjun','Praggnanandhaa','Viswanathan']]
 ];
 const botGroups=$('#botGroups'),tierPage=$('#tierPage'),tierProfiles=$('#tierProfiles');
-function openTier(tier,names){botGroups.hidden=true;tierPage.hidden=false;$('#tierTitle').textContent=tier;tierProfiles.innerHTML='';names.forEach(name=>{const b=document.createElement('button');b.className='profile';b.innerHTML='<div class="avatar">'+(name==='MAGNUS'?'♛':name[0].toUpperCase())+'</div><strong>'+name+'</strong><small>'+(name==='MAGNUS'?'WORLD CHAMPION · ELITE':tier)+'</small>';b.onclick=()=>{botName=name;botTier=tier;openGame('bot')};tierProfiles.append(b)})}
+function portraitArt(name,index,tier){
+ const palettes=[['#30284c','#b98b58','#f0c7a2','#211b27'],['#1b3850','#d0a56b','#a86e4e','#171923'],['#49334a','#c4a16b','#e0aa83','#30202b'],['#263c39','#d7b875','#8e5b43','#171b25'],['#34334d','#c49b69','#c88767','#211c29'],['#27354a','#d9bd83','#b77e5c','#151923']];
+ const p=palettes[index%palettes.length],hair=['#17151c','#302019','#161c25','#4a3025','#1d1720','#42302b'][index%6];
+ const seed=(name.length+index)%3,shirt=['#b78b4f','#62527f','#35566a'][seed];
+ const champion=['MAGNUS','GUKESH','DING LIREN','FABIANO','HIKARU','ARJUN','PRAGGNANANDHAA','VISWANATHAN'].includes(name.toUpperCase());
+ return '<svg class="portrait-art" viewBox="0 0 120 140" role="img" aria-label="Illustrated portrait of '+name+'"><defs><linearGradient id="bg'+index+'" x2="1" y2="1"><stop stop-color="'+p[0]+'"/><stop offset="1" stop-color="#0b1020"/></linearGradient><linearGradient id="skin'+index+'" x2=".8" y2="1"><stop stop-color="'+p[2]+'"/><stop offset="1" stop-color="'+p[2]+'" stop-opacity=".72"/></linearGradient><linearGradient id="shirt'+index+'" x2="1" y2="1"><stop stop-color="'+shirt+'"/><stop offset="1" stop-color="#151a2a"/></linearGradient><filter id="shadow'+index+'"><feGaussianBlur stdDeviation="2"/></filter></defs><rect width="120" height="140" rx="15" fill="url(#bg'+index+')"/><circle cx="60" cy="54" r="43" fill="none" stroke="#e7c27b" stroke-opacity=".35"/><path d="M10 140 Q14 99 43 94 L77 94 Q106 99 110 140Z" fill="url(#shirt'+index+')"/><path d="M48 84h24v20H48z" fill="'+p[2]+'"/><ellipse cx="60" cy="58" rx="27" ry="34" fill="#000" opacity=".22" filter="url(#shadow'+index+' )"/><path d="M33 54 Q29 15 61 16 Q92 17 87 58 L81 43 Q68 31 46 39 L37 57Z" fill="'+hair+'"/><ellipse cx="60" cy="59" rx="24" ry="31" fill="url(#skin'+index+')"/><path d="M37 48 Q38 22 62 22 Q83 22 85 48 Q71 34 53 38 Q44 39 37 48Z" fill="'+hair+'"/><path d="M39 56 Q45 52 51 56 M69 56 Q76 52 81 56" fill="none" stroke="'+hair+'" stroke-width="3" stroke-linecap="round"/><ellipse cx="48" cy="62" rx="2.5" ry="2" fill="#171923"/><ellipse cx="73" cy="62" rx="2.5" ry="2" fill="#171923"/><path d="M60 63l-3 12 5 1" fill="none" stroke="#9c6554" stroke-width="1.6" stroke-linecap="round"/><path d="M51 83 Q60 88 69 82" fill="none" stroke="#7e3f42" stroke-width="2" stroke-linecap="round"/><path d="M34 52 Q29 61 38 67 M86 52 Q91 61 82 67" fill="none" stroke="'+p[2]+'" stroke-width="5"/><path d="M39 104 Q60 115 81 104" fill="none" stroke="#f0d18b" stroke-opacity=".7" stroke-width="2"/><path d="M8 12h18M94 12h18" stroke="#e7c27b" stroke-opacity=".6"/><text x="60" y="132" fill="#f3d99f" font-size="6" text-anchor="middle" letter-spacing="1.2">'+(champion?'CHESS ICON':'WAYNE CHESS')+'</text></svg>';
+}
+function openTier(tier,names){botGroups.hidden=true;tierPage.hidden=false;$('#tierTitle').textContent=tier;tierProfiles.innerHTML='';names.forEach((name,index)=>{const b=document.createElement('button');b.className='profile';b.innerHTML='<div class="portrait-frame">'+portraitArt(name,index,tier)+'</div><strong>'+name+'</strong><small>'+(name==='MAGNUS'?'WORLD CHAMPION · ELITE':tier)+'</small>';b.onclick=()=>{botName=name;botTier=tier;openGame('bot')};tierProfiles.append(b)})}
 tiers.forEach(([tier,names])=>{const b=document.createElement('button');b.className='tier-card';b.innerHTML='<div class="avatar">'+(tier==='WORLD CHAMPION'?'♛':'♞')+'</div><span><strong>'+tier+'</strong><small>'+names.length+' opponents · Tap to view players</small></span>';b.onclick=()=>openTier(tier,names);botGroups.append(b)});
 const champion=document.createElement('div');champion.className='tier';champion.innerHTML='<h3>WORLD CHAMPION CHALLENGE</h3>';const magnus=document.createElement('button');magnus.className='tier-card';magnus.innerHTML='<div class="avatar">♛</div><span><strong>MAGNUS</strong><small>One legendary opponent · Extreme difficulty</small></span>';magnus.onclick=()=>openTier('WORLD CHAMPION',['MAGNUS']);champion.append(magnus);botGroups.append(champion);
 $('#tierBack').onclick=()=>{tierPage.hidden=true;botGroups.hidden=false};
