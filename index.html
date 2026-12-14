@@ -66,6 +66,10 @@ main{padding:18px 15px 26px;gap:18px}
 .tier-profiles .profile strong{color:#f4e6c8;letter-spacing:.02em}
 .tier-profiles .profile small{display:block;margin-top:4px;color:#c5b28e}
 .tier-card .avatar{width:58px;height:58px;border-radius:12px;background:linear-gradient(145deg,#423653,#19243a);box-shadow:inset 0 0 18px #d8b46a22}
+
+.piece-3d{display:block;width:78%;height:94%;max-width:62px;aspect-ratio:2/3;background-repeat:no-repeat;background-size:200% 100%;filter:drop-shadow(0 4px 4px #0008);z-index:2;pointer-events:none}
+.piece-3d.white-piece{background-position:left center}.piece-3d.black-piece{background-position:right center}
+.piece-designs button[data-piece="3d"]{border-color:#d8b46a;background:linear-gradient(135deg,#29263a,#171b29);color:#f3d28b}
 </style></head>
 <body><main>
 <section class="welcome" id="welcome">
@@ -92,14 +96,14 @@ main{padding:18px 15px 26px;gap:18px}
  <div class="status"><strong id="status">White to move</strong><span class="turn" id="turn">MOVE 1</span></div>
  <div class="board-wrap"><div id="board" aria-label="Chess board"></div></div>
  <div class="controls"><button id="undo">↶ Undo</button><button id="flip">⇅ Flip board</button><button id="reset">New game</button></div>
- <section class="picker"><div class="customize-head"><span>BOARD DESIGN</span><button id="boardCycle" class="design-tile"><span id="boardPreview" class="mini-board">▦</span><b id="boardName">Classic green</b><small>Tap to change</small></button></div><div class="customize-head"><span>PIECE DESIGN</span><button id="pieceOpen" class="piece-design-btn">♞ <small>Choose pieces</small></button></div><div id="pieceDesigns" class="piece-designs" hidden><button data-piece="classic" class="active">♔ Classic</button><button data-piece="outline">♕ Outline</button><button data-piece="modern">♘ Modern</button></div></section>
+ <section class="picker"><div class="customize-head"><span>BOARD DESIGN</span><button id="boardCycle" class="design-tile"><span id="boardPreview" class="mini-board">▦</span><b id="boardName">Classic green</b><small>Tap to change</small></button></div><div class="customize-head"><span>PIECE DESIGN</span><button id="pieceOpen" class="piece-design-btn">♞ <small>Choose pieces</small></button></div><div id="pieceDesigns" class="piece-designs" hidden><button data-piece="3d" class="active">✦ 3D Royal</button><button data-piece="classic">♔ Classic</button><button data-piece="outline">♕ Outline</button><button data-piece="modern">♘ Modern</button></div></section>
  <section class="moves"><small>MOVE HISTORY · SWIPE SIDEWAYS</small><div class="history-strip" id="history"><span>Your game starts here.</span></div></section>
 </section>
 <footer>WAYNE CHESS · MOBILE EDITION</footer>
 </main>
 <script type="module">
 import { Chess } from 'https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm';
-const game=new Chess();let selected=null,flipped=false,mode='person',botBusy=false,botName='Bot',playerColour='w',lastMove=null,boardStyle='classic',botTier='BEGINNERS',pieceStyle='classic';
+const game=new Chess();let selected=null,flipped=false,mode='person',botBusy=false,botName='Bot',playerColour='w',lastMove=null,boardStyle='classic',botTier='BEGINNERS',pieceStyle='3d';
 const $=s=>document.querySelector(s),board=$('#board'),status=$('#status'),turn=$('#turn'),hist=$('#history');
 const symbols={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟︎'};const pieceSets={classic:symbols,outline:{wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'},modern:{wk:'♚',wq:'♛',wr:'▣',wb:'◈',wn:'◆',wp:'●',bk:'♔',bq:'♕',br:'▣',bb:'◈',bn:'◆',bp:'●'}};
 function show(which){$('#welcome').style.display=which==='welcome'?'flex':'none';$('#menu').classList.toggle('show',which==='menu');$('#game').classList.toggle('show',which==='game');$('#info').classList.toggle('show',which==='info');$('#bots').classList.toggle('show',which==='bots');if(which==='bots'){tierPage.hidden=true;botGroups.hidden=false}}
@@ -142,7 +146,7 @@ const boardStyles=['classic','blue','wood','purple'],boardNames={classic:'Classi
 function cycleBoard(){boardStyle=boardStyles[(boardStyles.indexOf(boardStyle)+1)%boardStyles.length];$('#boardName').textContent=boardNames[boardStyle];const swatches={classic:['#e8dcc5','#71836f'],blue:['#d9e5ed','#52758e'],wood:['#ead1a7','#98704c'],purple:['#e6d9ef','#765b8f']};$('#boardPreview').style.background='linear-gradient(45deg,'+swatches[boardStyle][0]+' 25%,'+swatches[boardStyle][1]+' 25% 50%,'+swatches[boardStyle][0]+' 50% 75%,'+swatches[boardStyle][1]+' 75%)';applyBoardStyle()}
 $('#boardCycle').onclick=cycleBoard;
 $('#pieceOpen').onclick=()=>{$('#pieceDesigns').hidden=!$('#pieceDesigns').hidden};
-document.querySelectorAll('[data-piece]').forEach(b=>b.onclick=()=>{pieceStyle=b.dataset.piece;document.querySelectorAll('[data-piece]').forEach(x=>x.classList.toggle('active',x===b));board.classList.remove('pieces-outline','pieces-modern');if(pieceStyle!=='classic')board.classList.add('pieces-'+pieceStyle)});
+document.querySelectorAll('[data-piece]').forEach(b=>b.onclick=()=>{pieceStyle=b.dataset.piece;document.querySelectorAll('[data-piece]').forEach(x=>x.classList.toggle('active',x===b));board.classList.remove('pieces-outline','pieces-modern','pieces-3d');if(pieceStyle!=='classic')board.classList.add('pieces-'+pieceStyle);render()});
 function applyBoardStyle(){const palettes={classic:['#e8dcc5','#71836f'],blue:['#d9e5ed','#52758e'],wood:['#ead1a7','#98704c'],purple:['#e6d9ef','#765b8f']};const [l,d]=palettes[boardStyle];document.documentElement.style.setProperty('--sq-light',l);document.documentElement.style.setProperty('--sq-dark',d);document.querySelectorAll('.square').forEach((s,i)=>{s.style.backgroundColor=(Math.floor(i/8)+i%8)%2===0?l:d})}
 
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
@@ -158,7 +162,7 @@ function render(){
  board.innerHTML='';const files=flipped?'hgfedcba':'abcdefgh',ranks=flipped?'12345678':'87654321';const legal=selected?game.moves({square:selected,verbose:true}):[];
  for(const rank of ranks)for(const file of files){const sq=file+rank,p=game.get(sq),el=document.createElement('button');el.className='square '+(((files.indexOf(file)+ranks.indexOf(rank))%2===0)?'light':'dark');el.setAttribute('aria-label',sq);
  if(sq===selected)el.classList.add('selected');if(lastMove&&sq===lastMove.from)el.classList.add('last-from');if(lastMove&&sq===lastMove.to)el.classList.add('last-to');if(game.isCheck()&&p&&p.type==='k'&&p.color===game.turn())el.classList.add('in-check');const move=legal.find(m=>m.to===sq);if(move)el.classList.add(p?'capture':'target');
- if(p){const span=document.createElement('span');span.className='piece '+(p.color==='w'?'white-piece':'black-piece');span.textContent=pieceSets[pieceStyle][p.color+p.type];el.append(span)}
+ if(p){const span=document.createElement('span');span.className='piece '+(p.color==='w'?'white-piece':'black-piece');if(pieceStyle==='3d'){const art={k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'}[p.type];const images={king:'https://grab3d.com/m/chess-king/chess-king-3d-model.webp',queen:'https://grab3d.com/m/chess-queen/chess-queen-3d-model.webp',rook:'https://grab3d.com/m/chess-rook/chess-rook-3d-model.webp',bishop:'https://grab3d.com/m/chess-bishop/chess-bishop-3d-model.webp',knight:'https://grab3d.com/m/chess-knight/chess-knight-3d-model.webp',pawn:'https://grab3d.com/m/chess-pawn/chess-pawn-3d-model.webp'};span.classList.add('piece-3d');span.style.backgroundImage='url("'+images[art]+'")';span.setAttribute('aria-label',(p.color==='w'?'White ':'Black ')+art)}else{span.textContent=pieceSets[pieceStyle][p.color+p.type]}el.append(span)}
  if((!flipped&&file==='a')||(flipped&&file==='h')){const c=document.createElement('span');c.className='coords';c.textContent=rank;el.append(c)}
  el.addEventListener('click',()=>tap(sq));board.append(el)}
  applyBoardStyle();
@@ -174,4 +178,4 @@ $('#undo').onclick=()=>{if(mode==='bot'){game.undo();if(game.turn()!==playerColo
 $('#reset').onclick=()=>{game.reset();selected=null;lastMove=null;render();if(mode==='bot'&&playerColour==='b')setTimeout(botMove,450)};$('#flip').onclick=()=>{flipped=!flipped;render()};
 show('welcome');
 </script></body></html>
-<!-- Trigger a clean Pages deployment after transient artifact lookup failure. -->
+<!-- Wayne Chess 3D piece artwork: Grab3D CC0-1.0 models, rendered preview images. -->
