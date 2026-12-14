@@ -29,6 +29,30 @@
 #page-home .home-section-head,#page-home .home-mode-grid,#page-home .home-lower-grid{position:relative;z-index:1}
 @media(max-width:620px){#page-home:before{top:225px;left:-55%;width:210%;height:850px;background-size:112px 112px;opacity:.17;transform:perspective(620px) rotateX(64deg) rotateZ(-12deg) scale(1.06);mask-image:linear-gradient(to bottom,transparent 0%,#000 13%,#000 50%,transparent 88%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 13%,#000 50%,transparent 88%)}}
 
+
+/* Home polish: stronger type and dimensional chess symbols */
+#page-home .home-section-head h2{font-size:20px;font-weight:850;letter-spacing:-.025em}
+#page-home .home-section-head>span{font-size:10px;font-weight:850}
+#page-home .home-mode-card strong{font-size:17px;font-weight:850;letter-spacing:-.015em}
+#page-home .home-mode-card small{font-size:12px;line-height:1.55}
+#page-home .home-mode-icon,#page-home .home-card-icon{background:linear-gradient(145deg,#30264d,#171c32);border:1px solid #554477;box-shadow:inset 0 1px 0 #ffffff20,0 7px 15px #0006}
+#page-home .home-mode-icon{width:53px;height:53px;flex-basis:53px;font-size:32px;color:#e2d2ff;text-shadow:0 1px 0 #fff8,0 2px 0 #9274ca,0 4px 0 #60458e,0 7px 9px #000b;transform:perspective(120px) rotateY(-10deg) rotateX(7deg)}
+#page-home .home-card-icon{width:43px;height:43px;flex-basis:43px;font-size:24px;color:#eadfff;text-shadow:0 1px 0 #fff8,0 2px 0 #9274ca,0 4px 0 #60458e,0 6px 8px #000b;transform:perspective(120px) rotateY(-9deg) rotateX(6deg)}
+#page-home .home-card h3{font-size:15px;font-weight:850;letter-spacing:-.01em}
+#page-home .home-card p{font-size:12px;line-height:1.5}
+#page-home .home-text-link{font-size:12px;font-weight:850}
+#page-home .home-play-button{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:900;letter-spacing:.035em;padding:13px 18px}
+#page-home .home-cta-symbol{font-size:23px;line-height:1;color:#fff1c9;text-shadow:0 1px 0 #fff,0 3px 0 #9a6a37,0 5px 0 #684522,0 8px 10px #000b;transform:perspective(100px) rotateY(-12deg) rotateX(8deg)}
+@media(max-width:620px){
+ #page-home .home-section-head h2{font-size:18px}
+ #page-home .home-mode-card strong{font-size:14px}
+ #page-home .home-mode-card small{font-size:10.5px}
+ #page-home .home-mode-icon{width:42px;height:42px;flex-basis:42px;font-size:27px}
+ #page-home .home-card-icon{width:35px;height:35px;flex-basis:35px;font-size:20px}
+ #page-home .home-card h3{font-size:12px}
+ #page-home .home-card p{font-size:10.5px}
+ #page-home .home-play-button{font-size:12px;padding:11px 14px}
+}
 </style>
 </head>
 <body>
@@ -55,7 +79,7 @@
  <section class="page active" id="page-home">
   <span id="games-count" hidden>0</span>
   <div class="home-hero home-hero-welcome">
-   <div class="home-hero-copy"><h1>WELCOME TO<br><span>WAYNE CHESS</span></h1><div class="home-hero-actions"><button class="primary" data-mode="bot">♟ &nbsp; PLAY A BOT</button></div></div>
+   <div class="home-hero-copy"><h1>WELCOME TO<br><span>WAYNE CHESS</span></h1><div class="home-hero-actions"><button class="primary home-play-button" data-mode="bot"><span class="home-cta-symbol">♟</span> PLAY A BOT</button></div></div>
    <div class="welcome-board-scene" aria-hidden="true"><div class="welcome-fade-board"></div><img class="welcome-piece welcome-piece-king" src="https://grab3d.com/m/chess-king/chess-king-3d-model.webp" alt=""><img class="welcome-piece welcome-piece-queen" src="https://grab3d.com/m/chess-queen/chess-queen-3d-model.webp" alt=""></div>
   </div>
   <div class="home-section-head"><h2>Choose how to play</h2><span>YOUR GAME, YOUR PACE</span></div>
