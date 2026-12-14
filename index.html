@@ -28,12 +28,41 @@ footer{text-align:center;color:#718096;font:10px system-ui;letter-spacing:.12em}
 /* Wayne Chess upgrades */
 .bot-groups{display:grid;gap:18px}.tier h3{font:700 11px system-ui;letter-spacing:.2em;color:var(--gold);margin:8px 0}.profiles{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}.profile{flex:0 0 112px;scroll-snap-align:start;background:#171f2d;border:1px solid #41495a;border-radius:10px;padding:13px 8px;text-align:center;color:#f5f1e8}.avatar{width:48px;height:48px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;background:linear-gradient(145deg,#46566b,#182235);border:1px solid #b99b68;color:#f2d38f;font:24px Georgia}.profile strong{display:block;font:13px system-ui}.profile small{color:var(--muted);font:10px system-ui}.profile.selected{border-color:var(--gold);background:#302a20}.picker{display:grid;gap:10px;background:var(--panel);border:1px solid #34394a;border-radius:9px;padding:14px}.choice-row{display:flex;gap:8px}.choice{flex:1;background:#202a3b;border:1px solid #4b5569;color:#f5f1e8;border-radius:7px;padding:11px 6px;font:12px system-ui}.choice.active{border-color:var(--gold);background:#3a3021}.history-strip{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;touch-action:pan-x;padding:2px 2px 8px}.history-strip span{flex:0 0 auto;background:#202a3b;border:1px solid #414b5d;border-radius:6px;padding:7px 10px;font:12px system-ui;color:#e8e2d5}.history-strip span.latest{border-color:var(--gold);color:#f2d18c}.square.last-from,.square.last-to{background-image:linear-gradient(#d8b34a66,#d8b34a66)}.square.in-check{background:#c83d43!important;box-shadow:inset 0 0 0 3px #ff7777}.board-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.board-options button{border:1px solid #485064;border-radius:7px;padding:9px;background:#1a2334;color:#eee;font:12px system-ui}.board-options button.active{border-color:var(--gold)}.swatch{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:middle;margin-right:6px}
 .tier-card{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:13px;background:linear-gradient(110deg,#171f2e,#101521);border:1px solid #41495a;border-radius:10px;color:#f5f1e8}.tier-card .avatar{margin:0;flex:0 0 48px}.tier-card strong{display:block;font:14px system-ui}.tier-card small{display:block;color:var(--muted);font:11px system-ui;margin-top:3px}.tier-page h2{text-align:center;font:normal 25px Georgia}.tier-profiles{flex-wrap:wrap;overflow:visible}.tier-profiles .profile{flex:1 0 105px;max-width:calc(50% - 6px)}.customize-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font:11px system-ui;color:var(--gold);letter-spacing:.12em}.design-tile,.piece-design-btn{background:#202a3b;border:1px solid #596276;border-radius:8px;color:#f4efe5;padding:9px 12px;display:flex;align-items:center;gap:9px}.design-tile{min-width:170px;justify-content:space-between}.design-tile small,.piece-design-btn small{display:block;color:var(--muted);font:10px system-ui}.mini-board{width:28px;height:28px;display:grid;place-items:center;background:linear-gradient(45deg,#71836f 25%,#e8dcc5 25% 50%,#71836f 50% 75%,#e8dcc5 75%);background-size:14px 14px;color:#222}.piece-designs{display:flex;gap:8px}.piece-designs button{flex:1;padding:10px 5px;background:#202a3b;border:1px solid #4b5569;border-radius:7px;color:#f4efe5}.piece-designs button.active{border-color:var(--gold)}
+
+/* Premium Wayne Chess foundation — December 2026 */
+:root{--bg:#080a13;--panel:#111827;--gold:#e7c27b;--muted:#a5adbd}
+body{background:radial-gradient(ellipse at 50% 8%,#29233a 0%,#111522 38%,#080a13 76%);font-family:Georgia,serif}
+main{padding:18px 15px 26px;gap:18px}
+.brand{font:800 21px system-ui;letter-spacing:.17em}
+.eyebrow{letter-spacing:.24em}
+.royal-stage{position:relative;width:min(76vw,300px);height:min(68vw,260px);display:grid;place-items:center;perspective:700px;isolation:isolate}
+.royal-halo{position:absolute;width:72%;aspect-ratio:1;border:1px solid #d7b56b66;border-radius:50%;box-shadow:0 0 28px #c69b4b22,inset 0 0 30px #c69b4b18;transform:rotateX(68deg) translateY(25px)}
+.royal-king{position:relative;z-index:2;font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;font-size:clamp(118px,35vw,174px);line-height:1;color:#f1d18b;text-shadow:0 2px 0 #9e7536,0 5px 0 #684b28,0 12px 20px #000,0 0 38px #d8ae5c66;transform:rotateY(-13deg) rotateX(5deg);animation:kingFloat 4.8s ease-in-out infinite}
+.royal-plinth{position:absolute;z-index:1;bottom:23px;width:57%;height:28px;border-radius:50%;background:linear-gradient(90deg,#513a24,#e2bf78 48%,#614426);box-shadow:0 14px 35px #000,0 0 30px #d4a84c44;transform:rotateX(65deg)}
+.royal-caption{position:absolute;bottom:0;font:9px system-ui;letter-spacing:.42em;color:#d5b36f}
+@keyframes kingFloat{0%,100%{transform:translateY(0) rotateY(-13deg) rotateX(5deg)}50%{transform:translateY(-8px) rotateY(13deg) rotateX(2deg)}}
+.welcome{min-height:calc(100svh - 36px);gap:17px}
+.welcome h1{font-size:clamp(30px,8vw,40px);letter-spacing:-.025em}
+.welcome p{letter-spacing:.2em}
+.gold-btn{border-radius:999px;padding:15px 32px;letter-spacing:.16em;background:linear-gradient(135deg,#f0d99e,#c59a51 58%,#9d7136);box-shadow:0 8px 30px #c99a4530, inset 0 1px #fff8}
+.menu{gap:11px;padding-bottom:12px}
+.menu-title{font-size:28px;margin:7px 0 8px}
+.menu-btn{min-height:76px;border-radius:13px;padding:13px 15px;background:linear-gradient(112deg,#1b2232,#111725 72%);border:1px solid #8f795044;box-shadow:0 8px 22px #0003;transition:transform .18s,border-color .18s}
+.menu-btn:active{transform:scale(.985);border-color:#d9b66e}
+.menu-btn .ico{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#d6b16b14;border:1px solid #d6b16b33}
+.bottom-nav{position:sticky;bottom:8px;z-index:5;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));margin-top:7px;background:#0b101deF;border:1px solid #9b865344;border-radius:16px;backdrop-filter:blur(18px);box-shadow:0 12px 32px #0009}
+.nav-item{border:0;background:transparent;color:#8f9aad;display:grid;justify-items:center;gap:3px;padding:5px 1px;border-radius:10px}
+.nav-item span{font:21px Georgia;line-height:1.1}
+.nav-item small{font:9px system-ui;letter-spacing:.02em}
+.nav-item.active{color:#f0d18b;background:#d6b16b14}
+@media(min-width:480px){.royal-stage{height:260px}.welcome{min-height:calc(100svh - 50px)}}
+
 </style></head>
 <body><main>
 <section class="welcome" id="welcome">
  <div class="eyebrow">A timeless game of strategy</div>
  <div class="brand">WAYNE <span>CHESS</span></div>
- <div class="hero-board" aria-hidden="true"><span>♜</span><span>♞</span><span>♝</span><span>♛</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♖</span><span>♘</span><span>♗</span><span>♕</span></div>
+ <div class="royal-stage" aria-hidden="true"><div class="royal-halo"></div><div class="royal-plinth"></div><div class="royal-king">♚</div><div class="royal-caption">THE ROYAL GAME</div></div>
  <h1>Welcome to Wayne Chess</h1><p>THINK SMART · PLAY BOLD</p>
  <button class="gold-btn" id="start">TAP TO START</button>
 </section>
@@ -44,6 +73,7 @@ footer{text-align:center;color:#718096;font:10px system-ui;letter-spacing:.12em}
  <button class="menu-btn" data-mode="learn"><span class="ico">♙</span><span>Learn chess<small>Build your skills from the basics</small></span></button>
  <button class="menu-btn" data-mode="gambits"><span class="ico">♘</span><span>Learn gambits<small>Explore classic attacking openings</small></span></button>
  <button class="menu-btn" data-mode="coach"><span class="ico">♕</span><span>Play a coach<small>Guided practice and tips</small></span></button>
+ <nav class="bottom-nav" aria-label="Main navigation"><button class="nav-item active" data-tab="home"><span>⌂</span><small>Home</small></button><button class="nav-item" data-tab="play"><span>♟</span><small>Play</small></button><button class="nav-item" data-tab="friends"><span>♙</span><small>Friends</small></button><button class="nav-item" data-tab="tournaments"><span>♜</span><small>Events</small></button><button class="nav-item" data-tab="shop"><span>♕</span><small>Shop</small></button><button class="nav-item" data-tab="profile"><span>♔</span><small>Profile</small></button></nav>
 </section>
 <section class="panel" id="bots"><button class="back" id="botsBack">← MAIN MENU</button><div class="brand">CHOOSE YOUR <span style="color:var(--gold)">OPPONENT</span></div><div class="picker"><div style="font:12px system-ui;color:var(--muted)">YOUR PLAYING COLOUR</div><div class="choice-row" id="colourChoices"><button class="choice active" data-colour="w">♔ White</button><button class="choice" data-colour="b">♚ Black</button><button class="choice" data-colour="random">Random</button></div></div><div class="bot-groups" id="botGroups"></div><div id="tierPage" class="tier-page" hidden><button class="back" id="tierBack">← OPPONENT LEVELS</button><h2 id="tierTitle"></h2><div class="profiles tier-profiles" id="tierProfiles"></div></div></section>
 <section class="panel" id="info"><button class="back" id="infoBack">← MAIN MENU</button><div id="infoContent"></div></section>
@@ -65,6 +95,19 @@ const $=s=>document.querySelector(s),board=$('#board'),status=$('#status'),turn=
 const symbols={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟︎'};const pieceSets={classic:symbols,outline:{wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'},modern:{wk:'♚',wq:'♛',wr:'▣',wb:'◈',wn:'◆',wp:'●',bk:'♔',bq:'♕',br:'▣',bb:'◈',bn:'◆',bp:'●'}};
 function show(which){$('#welcome').style.display=which==='welcome'?'flex':'none';$('#menu').classList.toggle('show',which==='menu');$('#game').classList.toggle('show',which==='game');$('#info').classList.toggle('show',which==='info');$('#bots').classList.toggle('show',which==='bots');if(which==='bots'){tierPage.hidden=true;botGroups.hidden=false}}
 $('#start').onclick=()=>show('menu');
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
+ const tab=b.dataset.tab;
+ if(tab==='home'){show('menu');return}
+ if(tab==='play'){show('menu');$('#menu').scrollIntoView({behavior:'smooth',block:'start'});return}
+ const pages={
+  friends:['Friends & Online Players','Friend lists, player IDs, online status and challenges are part of the next social development phase.'],
+  tournaments:['Tournament Arena','Daily, weekly and private tournaments with leaderboards and seasonal prizes are planned for a later phase.'],
+  shop:['Wayne Chess Shop','Board themes, 2D and 3D pieces, avatars and earnable Chess Points will arrive with the rewards system.'],
+  profile:['Player Profile','Your rating, rank, match record, trophies, avatar and match history will be added as profile services are implemented.']
+ };
+ const p=pages[tab];$('#infoContent').innerHTML='<h2>'+p[0]+'</h2><div class="lesson"><p>'+p[1]+'</p><p><b>Coming in a future development phase.</b></p></div>';show('info');
+}));
 $('#gameBack').onclick=()=>show('menu');$('#infoBack').onclick=()=>show('menu');$('#botsBack').onclick=()=>show('menu');
 function openGame(which){mode=which;game.reset();selected=null;flipped=playerColour==='b';botBusy=false;lastMove=null;render();show('game');if(mode==='bot'&&playerColour==='b')setTimeout(botMove,500)}
 const tiers=[
