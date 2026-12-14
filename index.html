@@ -71,12 +71,12 @@ const tiers=[
 ['BEGINNERS',['Shonia','Gakush','Winnie','Depark','Shan','Rebecca','Sidney','Ryan']],
 ['INTERMEDIATE',['Bigi','Tash','Ricardo','Spike','Blade','Brillíant','Elisha','Gordon']],
 ['MASTERS',['Marcel','Shantel','James','Bob','Lin','Omito']],
-['GRAND MASTERS',['Gukesh','Virat','Asha','Nepol','Einstein','Ding Liren','Fabiano','Hikaru','Arjun','Praggnanandhaa','Viswanathan']],
-['WORLD CHAMPION',['MAGNUS']]
+['GRAND MASTERS',['Gukesh','Virat','Asha','Nepol','Einstein','Ding Liren','Fabiano','Hikaru','Arjun','Praggnanandhaa','Viswanathan']]
 ];
 const botGroups=$('#botGroups'),tierPage=$('#tierPage'),tierProfiles=$('#tierProfiles');
 function openTier(tier,names){botGroups.hidden=true;tierPage.hidden=false;$('#tierTitle').textContent=tier;tierProfiles.innerHTML='';names.forEach(name=>{const b=document.createElement('button');b.className='profile';b.innerHTML='<div class="avatar">'+(name==='MAGNUS'?'♛':name[0].toUpperCase())+'</div><strong>'+name+'</strong><small>'+(name==='MAGNUS'?'WORLD CHAMPION · ELITE':tier)+'</small>';b.onclick=()=>{botName=name;botTier=tier;openGame('bot')};tierProfiles.append(b)})}
 tiers.forEach(([tier,names])=>{const b=document.createElement('button');b.className='tier-card';b.innerHTML='<div class="avatar">'+(tier==='WORLD CHAMPION'?'♛':'♞')+'</div><span><strong>'+tier+'</strong><small>'+names.length+' opponents · Tap to view players</small></span>';b.onclick=()=>openTier(tier,names);botGroups.append(b)});
+const champion=document.createElement('div');champion.className='tier';champion.innerHTML='<h3>WORLD CHAMPION CHALLENGE</h3>';const magnus=document.createElement('button');magnus.className='tier-card';magnus.innerHTML='<div class="avatar">♛</div><span><strong>MAGNUS</strong><small>One legendary opponent · Extreme difficulty</small></span>';magnus.onclick=()=>openTier('WORLD CHAMPION',['MAGNUS']);champion.append(magnus);botGroups.append(champion);
 $('#tierBack').onclick=()=>{tierPage.hidden=true;botGroups.hidden=false};
 document.querySelectorAll('[data-colour]').forEach(b=>b.onclick=()=>{playerColour=b.dataset.colour;document.querySelectorAll('[data-colour]').forEach(x=>x.classList.toggle('active',x===b));if(playerColour==='random')playerColour=Math.random()<.5?'w':'b'});
 const boardStyles=['classic','blue','wood','purple'],boardNames={classic:'Classic green',blue:'Ocean blue',wood:'Warm wood',purple:'Royal purple'};
