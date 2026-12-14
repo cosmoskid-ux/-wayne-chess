@@ -1,197 +1,108 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#090b13"><title>Wayne Chess</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090b18"><title>Wayne Chess</title>
 <style>
-:root{color-scheme:dark;--bg:#090b13;--panel:#121827;--gold:#e5bd70;--muted:#9ba5b8}
-*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#25283a 0%,var(--bg) 62%);color:#f5f1e8;font-family:Georgia,serif;min-height:100svh}
-button{font:inherit;cursor:pointer}main{width:min(100%,560px);margin:auto;padding:22px 16px 30px;display:flex;flex-direction:column;gap:16px}
-.brand{font:800 24px system-ui;letter-spacing:.1em;text-align:center}.brand span{color:var(--gold)}.eyebrow{text-align:center;color:var(--gold);font:11px system-ui;letter-spacing:.28em;text-transform:uppercase}
-.welcome{min-height:calc(100svh - 52px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px}
-.hero-board{width:min(76vw,310px);aspect-ratio:1;border:8px solid #282b36;border-radius:8px;box-shadow:0 24px 65px #0009;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;transform:rotate(-2deg)}
-.hero-board span{display:grid;place-items:center;font-size:clamp(34px,10vw,62px);background:#e8dcc5;color:#20202a}.hero-board span:nth-child(8n+2),.hero-board span:nth-child(8n+4),.hero-board span:nth-child(8n+5),.hero-board span:nth-child(8n+7){background:#71836f;color:#f8f1e4}
-.welcome h1{font:normal clamp(30px,8vw,42px) Georgia;margin:0}.welcome p{color:var(--muted);font:13px system-ui;letter-spacing:.08em;margin:0}
-.gold-btn{border:1px solid #f0d18e;background:linear-gradient(135deg,#e8c77f,#a77d43);color:#17130c;border-radius:4px;padding:15px 26px;font:700 14px system-ui;letter-spacing:.1em;box-shadow:0 8px 25px #0006}
-.menu{display:none;gap:12px}.menu.show{display:grid}.menu-title{text-align:center;font:normal 26px Georgia;margin:12px 0 8px}.menu-btn{display:flex;align-items:center;gap:15px;text-align:left;padding:16px;background:linear-gradient(110deg,#171d2a,#101521);border:1px solid #41404a;border-radius:7px;color:#f6f0e4;font:16px Georgia}.menu-btn .ico{width:36px;text-align:center;color:var(--gold);font-size:25px}.menu-btn small{display:block;color:var(--muted);font:11px system-ui;margin-top:4px}
-header{display:flex;align-items:center;justify-content:space-between}.status{background:var(--panel);border:1px solid #34394a;border-radius:8px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px}.turn{color:var(--gold);font:12px system-ui}
-.board-wrap{padding:8px;background:#151b29;border:1px solid #55505a;border-radius:8px;box-shadow:0 18px 55px #0008}
-#board{display:grid;grid-template-columns:repeat(8,1fr);overflow:hidden;border-radius:4px;aspect-ratio:1}
-.square{border:0;padding:0;display:grid;place-items:center;position:relative;aspect-ratio:1;min-width:0;touch-action:manipulation}.light{background:#e8dcc5}.dark{background:#71836f}.square.selected{box-shadow:inset 0 0 0 4px #e7bd68}.square.target:after{content:"";position:absolute;width:24%;height:24%;border-radius:50%;background:#253d2c99}.square.capture:after{width:82%;height:82%;background:transparent;border:5px solid #253d2c99}
-.piece{font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;font-size:clamp(26px,9vw,54px);line-height:1;z-index:1;filter:drop-shadow(0 1px 1px #0005);user-select:none}.white-piece{color:#fffdf5;text-shadow:0 1px 2px #252525,1px 0 #555}.black-piece{color:#171923;text-shadow:0 1px 1px #fff8}.coords{position:absolute;font:700 9px system-ui;opacity:.7;left:4px;top:2px;color:#20251f}
-.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}.controls button,.plain-btn{background:#1a2334;border:1px solid #485064;color:#f4efe5;border-radius:7px;padding:12px 8px;font:600 13px system-ui}.moves,.lesson{background:var(--panel);border:1px solid #34394a;border-radius:8px;padding:12px 14px}.moves small{color:var(--muted);display:block;margin-bottom:6px;font:11px system-ui}.moves div{font:13px/1.8 system-ui;word-spacing:8px;color:#d8dce4}
-.panel{display:none;gap:14px}.panel.show{display:grid}.panel h2{text-align:center;font:normal 28px Georgia}.panel p,.panel li{font:14px/1.65 system-ui;color:#d0d4df}.back{background:none;border:0;color:var(--gold);text-align:left;padding:8px 0;font:13px system-ui}
-.game{display:none}.game.show{display:flex;flex-direction:column;gap:14px}
-footer{text-align:center;color:#718096;font:10px system-ui;letter-spacing:.12em}
-@media(min-width:480px){main{padding-top:30px}.piece{font-size:54px}}
-
-/* Wayne Chess upgrades */
-.bot-groups{display:grid;gap:18px}.tier h3{font:700 11px system-ui;letter-spacing:.2em;color:var(--gold);margin:8px 0}.profiles{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x mandatory}.profile{flex:0 0 112px;scroll-snap-align:start;background:#171f2d;border:1px solid #41495a;border-radius:10px;padding:13px 8px;text-align:center;color:#f5f1e8}.avatar{width:48px;height:48px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;background:linear-gradient(145deg,#46566b,#182235);border:1px solid #b99b68;color:#f2d38f;font:24px Georgia}.profile strong{display:block;font:13px system-ui}.profile small{color:var(--muted);font:10px system-ui}.profile.selected{border-color:var(--gold);background:#302a20}.picker{display:grid;gap:10px;background:var(--panel);border:1px solid #34394a;border-radius:9px;padding:14px}.choice-row{display:flex;gap:8px}.choice{flex:1;background:#202a3b;border:1px solid #4b5569;color:#f5f1e8;border-radius:7px;padding:11px 6px;font:12px system-ui}.choice.active{border-color:var(--gold);background:#3a3021}.history-strip{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin;touch-action:pan-x;padding:2px 2px 8px}.history-strip span{flex:0 0 auto;background:#202a3b;border:1px solid #414b5d;border-radius:6px;padding:7px 10px;font:12px system-ui;color:#e8e2d5}.history-strip span.latest{border-color:var(--gold);color:#f2d18c}.square.last-from,.square.last-to{background-image:linear-gradient(#d8b34a66,#d8b34a66)}.square.in-check{background:#c83d43!important;box-shadow:inset 0 0 0 3px #ff7777}.board-options{display:grid;grid-template-columns:1fr 1fr;gap:8px}.board-options button{border:1px solid #485064;border-radius:7px;padding:9px;background:#1a2334;color:#eee;font:12px system-ui}.board-options button.active{border-color:var(--gold)}.swatch{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:middle;margin-right:6px}
-.tier-card{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:13px;background:linear-gradient(110deg,#171f2e,#101521);border:1px solid #41495a;border-radius:10px;color:#f5f1e8}.tier-card .avatar{margin:0;flex:0 0 48px}.tier-card strong{display:block;font:14px system-ui}.tier-card small{display:block;color:var(--muted);font:11px system-ui;margin-top:3px}.tier-page h2{text-align:center;font:normal 25px Georgia}.tier-profiles{flex-wrap:wrap;overflow:visible}.tier-profiles .profile{flex:1 0 105px;max-width:calc(50% - 6px)}.customize-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font:11px system-ui;color:var(--gold);letter-spacing:.12em}.design-tile,.piece-design-btn{background:#202a3b;border:1px solid #596276;border-radius:8px;color:#f4efe5;padding:9px 12px;display:flex;align-items:center;gap:9px}.design-tile{min-width:170px;justify-content:space-between}.design-tile small,.piece-design-btn small{display:block;color:var(--muted);font:10px system-ui}.mini-board{width:28px;height:28px;display:grid;place-items:center;background:linear-gradient(45deg,#71836f 25%,#e8dcc5 25% 50%,#71836f 50% 75%,#e8dcc5 75%);background-size:14px 14px;color:#222}.piece-designs{display:flex;gap:8px}.piece-designs button{flex:1;padding:10px 5px;background:#202a3b;border:1px solid #4b5569;border-radius:7px;color:#f4efe5}.piece-designs button.active{border-color:var(--gold)}
-
-/* Premium Wayne Chess foundation — December 2026 */
-:root{--bg:#080a13;--panel:#111827;--gold:#e7c27b;--muted:#a5adbd}
-body{background:radial-gradient(ellipse at 50% 8%,#29233a 0%,#111522 38%,#080a13 76%);font-family:Georgia,serif}
-main{padding:18px 15px 26px;gap:18px}
-.brand{font:800 21px system-ui;letter-spacing:.17em}
-.eyebrow{letter-spacing:.24em}
-.royal-stage{position:relative;width:min(76vw,300px);height:min(68vw,260px);display:grid;place-items:center;perspective:700px;isolation:isolate}
-.royal-halo{position:absolute;width:72%;aspect-ratio:1;border:1px solid #d7b56b66;border-radius:50%;box-shadow:0 0 28px #c69b4b22,inset 0 0 30px #c69b4b18;transform:rotateX(68deg) translateY(25px)}
-.royal-king{position:relative;z-index:2;font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;font-size:clamp(118px,35vw,174px);line-height:1;color:#f1d18b;text-shadow:0 2px 0 #9e7536,0 5px 0 #684b28,0 12px 20px #000,0 0 38px #d8ae5c66;transform:rotateY(-13deg) rotateX(5deg);animation:kingFloat 4.8s ease-in-out infinite}
-.royal-plinth{position:absolute;z-index:1;bottom:23px;width:57%;height:28px;border-radius:50%;background:linear-gradient(90deg,#513a24,#e2bf78 48%,#614426);box-shadow:0 14px 35px #000,0 0 30px #d4a84c44;transform:rotateX(65deg)}
-.royal-caption{position:absolute;bottom:0;font:9px system-ui;letter-spacing:.42em;color:#d5b36f}
-@keyframes kingFloat{0%,100%{transform:translateY(0) rotateY(-13deg) rotateX(5deg)}50%{transform:translateY(-8px) rotateY(13deg) rotateX(2deg)}}
-.welcome{min-height:calc(100svh - 36px);gap:17px}
-.welcome h1{font-size:clamp(30px,8vw,40px);letter-spacing:-.025em}
-.welcome p{letter-spacing:.2em}
-.gold-btn{border-radius:999px;padding:15px 32px;letter-spacing:.16em;background:linear-gradient(135deg,#f0d99e,#c59a51 58%,#9d7136);box-shadow:0 8px 30px #c99a4530, inset 0 1px #fff8}
-.menu{gap:11px;padding-bottom:12px}
-.menu-title{font-size:28px;margin:7px 0 8px}
-.menu-btn{min-height:76px;border-radius:13px;padding:13px 15px;background:linear-gradient(112deg,#1b2232,#111725 72%);border:1px solid #8f795044;box-shadow:0 8px 22px #0003;transition:transform .18s,border-color .18s}
-.menu-btn:active{transform:scale(.985);border-color:#d9b66e}
-.menu-btn .ico{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#d6b16b14;border:1px solid #d6b16b33}
-.bottom-nav{position:sticky;bottom:8px;z-index:5;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:8px 5px calc(8px + env(safe-area-inset-bottom));margin-top:7px;background:#0b101deF;border:1px solid #9b865344;border-radius:16px;backdrop-filter:blur(18px);box-shadow:0 12px 32px #0009}
-.nav-item{border:0;background:transparent;color:#8f9aad;display:grid;justify-items:center;gap:3px;padding:5px 1px;border-radius:10px}
-.nav-item span{font:21px Georgia;line-height:1.1}
-.nav-item small{font:9px system-ui;letter-spacing:.02em}
-.nav-item.active{color:#f0d18b;background:#d6b16b14}
-@media(min-width:480px){.royal-stage{height:260px}.welcome{min-height:calc(100svh - 50px)}}
-
-
-/* Built-in opponent portrait gallery */
-.portrait-frame{width:100%;height:128px;overflow:hidden;border-radius:9px;margin:0 auto 9px;border:1px solid #c9a76677;background:#171d2c;box-shadow:0 8px 20px #0007}
-.portrait-art{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.98) contrast(1.06)}
-.portrait-frame{position:relative;background:radial-gradient(ellipse at 50% 22%,#596079,#151a29 72%);isolation:isolate}
-.portrait-frame .portrait-3d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;transform:scale(2.05);transform-origin:50% 8%;filter:drop-shadow(0 5px 8px #0008) saturate(1.08) contrast(1.04)}
-.tier-card .avatar-portrait{position:relative;background:radial-gradient(ellipse at 50% 20%,#596079,#151a29 75%)}
-.tier-card .avatar-portrait .portrait-3d{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 8%;transform:scale(2.15);transform-origin:50% 8%;filter:drop-shadow(0 3px 6px #0009) saturate(1.08) contrast(1.04)}
-.tier-profiles .profile{flex:1 0 132px;max-width:calc(50% - 5px);padding:9px;background:linear-gradient(155deg,#202337,#111725);border:1px solid #8e795044;box-shadow:0 8px 18px #0004}
-.tier-profiles .profile:active{transform:scale(.98);border-color:var(--gold)}
-.tier-profiles .profile strong{color:#f4e6c8;letter-spacing:.02em}
-.tier-profiles .profile small{display:block;margin-top:4px;color:#c5b28e}
-.tier-card .avatar{width:58px;height:58px;border-radius:12px;background:linear-gradient(145deg,#423653,#19243a);box-shadow:inset 0 0 18px #d8b46a22}
-
-.piece-3d{display:block;width:78%;height:94%;max-width:62px;aspect-ratio:2/3;background-repeat:no-repeat;background-size:200% 100%;filter:drop-shadow(0 4px 4px #0008);z-index:2;pointer-events:none}
-.piece-3d.white-piece{background-position:left center}.piece-3d.black-piece{background-position:right center}
-.piece-designs button[data-piece="3d"]{border-color:#d8b46a;background:linear-gradient(135deg,#29263a,#171b29);color:#f3d28b}
-
-/* Mobile board sizing fix: always render exactly eight equal rows and columns */
-#board{width:100%;height:auto;aspect-ratio:1;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
-#board .square{width:100%;height:100%;min-width:0;min-height:0;aspect-ratio:auto;overflow:hidden}
-/* Human portrait thumbnails on bot level cards */
-.tier-card .avatar.avatar-portrait{width:58px;height:68px;flex:0 0 58px;border-radius:9px;overflow:hidden;padding:0;background:#171d2c;border:1px solid #c9a76677}
-.tier-card .avatar.avatar-portrait .portrait-art{width:100%;height:100%;object-fit:cover;display:block}
-
-</style></head>
-<body><main>
-<section class="welcome" id="welcome">
- <div class="eyebrow">A timeless game of strategy</div>
- <div class="brand">WAYNE <span>CHESS</span></div>
- <div class="royal-stage" aria-hidden="true"><div class="royal-halo"></div><div class="royal-plinth"></div><div class="royal-king">♚</div><div class="royal-caption">THE ROYAL GAME</div></div>
- <h1>Welcome to Wayne Chess</h1><p>THINK SMART · PLAY BOLD</p>
- <button class="gold-btn" id="start">TAP TO START</button>
-</section>
-<section class="menu" id="menu">
- <div class="brand">WAYNE <span>CHESS</span></div><div class="eyebrow">Choose your next move</div><h2 class="menu-title">The game begins here</h2>
- <button class="menu-btn" data-mode="bot"><span class="ico">♟</span><span>Play bots<small>Challenge the computer</small></span></button>
- <button class="menu-btn" data-mode="person"><span class="ico">♔</span><span>Play in person<small>Two players, one board</small></span></button>
- <button class="menu-btn" data-mode="learn"><span class="ico">♙</span><span>Learn chess<small>Build your skills from the basics</small></span></button>
- <button class="menu-btn" data-mode="gambits"><span class="ico">♘</span><span>Learn gambits<small>Explore classic attacking openings</small></span></button>
- <button class="menu-btn" data-mode="coach"><span class="ico">♕</span><span>Play a coach<small>Guided practice and tips</small></span></button>
- <nav class="bottom-nav" aria-label="Main navigation"><button class="nav-item active" data-tab="home"><span>⌂</span><small>Home</small></button><button class="nav-item" data-tab="play"><span>♟</span><small>Play</small></button><button class="nav-item" data-tab="friends"><span>♙</span><small>Friends</small></button><button class="nav-item" data-tab="tournaments"><span>♜</span><small>Events</small></button><button class="nav-item" data-tab="shop"><span>♕</span><small>Shop</small></button><button class="nav-item" data-tab="profile"><span>♔</span><small>Profile</small></button></nav>
-</section>
-<section class="panel" id="bots"><button class="back" id="botsBack">← MAIN MENU</button><div class="brand">CHOOSE YOUR <span style="color:var(--gold)">OPPONENT</span></div><div class="picker"><div style="font:12px system-ui;color:var(--muted)">YOUR PLAYING COLOUR</div><div class="choice-row" id="colourChoices"><button class="choice active" data-colour="w">♔ White</button><button class="choice" data-colour="b">♚ Black</button><button class="choice" data-colour="random">Random</button></div></div><div class="bot-groups" id="botGroups"></div><div id="tierPage" class="tier-page" hidden><button class="back" id="tierBack">← OPPONENT LEVELS</button><h2 id="tierTitle"></h2><div class="profiles tier-profiles" id="tierProfiles"></div></div></section>
-<section class="panel" id="info"><button class="back" id="infoBack">← MAIN MENU</button><div id="infoContent"></div></section>
-<section class="game" id="game">
- <button class="back" id="gameBack">← MAIN MENU</button>
- <header><div><div class="brand">WAYNE <span>CHESS</span></div><div class="eyebrow">Classic board</div></div><div style="font-size:28px">♞</div></header>
- <div class="status"><strong id="status">White to move</strong><span class="turn" id="turn">MOVE 1</span></div>
- <div class="board-wrap"><div id="board" aria-label="Chess board"></div></div>
- <div class="controls"><button id="undo">↶ Undo</button><button id="flip">⇅ Flip board</button><button id="reset">New game</button></div>
- <section class="picker"><div class="customize-head"><span>BOARD DESIGN</span><button id="boardCycle" class="design-tile"><span id="boardPreview" class="mini-board">▦</span><b id="boardName">Classic green</b><small>Tap to change</small></button></div><div class="customize-head"><span>PIECE DESIGN</span><button id="pieceOpen" class="piece-design-btn">♞ <small>Choose pieces</small></button></div><div id="pieceDesigns" class="piece-designs" hidden><button data-piece="3d" class="active">✦ 3D Royal</button><button data-piece="classic">♔ Classic</button><button data-piece="outline">♕ Outline</button><button data-piece="modern">♘ Modern</button></div></section>
- <section class="moves"><small>MOVE HISTORY · SWIPE SIDEWAYS</small><div class="history-strip" id="history"><span>Your game starts here.</span></div></section>
-</section>
-<footer>WAYNE CHESS · MOBILE EDITION</footer>
+:root{color-scheme:dark;--bg:#090b18;--surface:#10172a;--surface2:#151e35;--line:#283250;--text:#f4f5ff;--muted:#929db9;--purple:#8b5cf6;--purple2:#6d43dc;--violet:#b59aff;--good:#55d6a2;--gold:#e6c47b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:2px solid var(--violet);outline-offset:3px}.app{min-height:100vh;display:grid;grid-template-columns:232px minmax(0,1fr)}.sidebar{position:sticky;top:0;height:100vh;padding:22px 14px;background:#0d1324;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:24px}.brand{display:flex;align-items:center;gap:11px;padding:0 10px;font-weight:850;letter-spacing:.09em;font-size:17px}.brand-mark{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(145deg,#9b75ff,#5429b8);box-shadow:0 7px 22px #7545df55;font-size:21px}.brand span{color:#b49aff}.nav-label{padding:0 12px;color:#667392;font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#9da8c4;text-align:left;padding:12px;border-radius:11px;display:flex;align-items:center;gap:13px;font-size:13px;font-weight:650}.nav button .ico{width:20px;text-align:center;font-size:18px}.nav button.active{color:#fff;background:linear-gradient(90deg,#7045d833,#8b5cf611);box-shadow:inset 3px 0 #9a76ff}.nav button:hover{background:#ffffff0a;color:#fff}.sidebar-bottom{margin-top:auto;border:1px solid var(--line);background:linear-gradient(145deg,#171d38,#11172b);border-radius:15px;padding:14px}.sidebar-bottom strong{font-size:12px}.sidebar-bottom p{margin:7px 0 12px;color:var(--muted);font-size:11px;line-height:1.5}.upgrade{border:0;border-radius:9px;padding:9px 12px;background:linear-gradient(100deg,#8055ec,#6036c8);color:white;font-size:11px;font-weight:800;width:100%}.main{min-width:0;padding:0 28px 40px}.topbar{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #202a43;gap:12px}.crumb{font-size:14px;font-weight:750}.top-actions{display:flex;align-items:center;gap:10px}.icon-btn{width:37px;height:37px;border-radius:11px;border:1px solid var(--line);background:#111a30;color:#dce1f4}.user-pill{display:flex;align-items:center;gap:9px;padding:5px 11px 5px 5px;border:1px solid var(--line);border-radius:99px;background:#111a30;font-size:12px;font-weight:700}.user-avatar{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#a68aff,#4c2d9c)}.content{max-width:1180px;margin:0 auto;padding:27px 0 40px}.page{display:none}.page.active{display:block}.welcome-row{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:22px}.eyebrow{color:#a58bfa;font-size:10px;font-weight:850;letter-spacing:.18em;text-transform:uppercase}.welcome-row h1{margin:7px 0 5px;font-size:clamp(25px,3vw,34px);letter-spacing:-.04em}.welcome-row p{margin:0;color:var(--muted);font-size:13px}.primary{border:0;border-radius:10px;background:linear-gradient(110deg,#986fff,#673bd1);color:white;padding:12px 17px;font-size:12px;font-weight:850;box-shadow:0 8px 24px #7545df35}.secondary{border:1px solid #354365;border-radius:10px;background:#151f38;color:#e7eaff;padding:11px 15px;font-size:12px;font-weight:750}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.stat,.card{border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#131c32,#0f1628);padding:16px;min-width:0}.stat .label{color:var(--muted);font-size:11px}.stat strong{display:block;margin-top:8px;font-size:24px;letter-spacing:-.04em}.stat small{color:#9c88ec;font-size:10px}.home-grid{grid-template-columns:minmax(0,1.55fr) minmax(250px,.85fr)}.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}.section-head h2{font-size:15px;margin:0}.section-head a{font-size:11px;color:#b49aff}.quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.quick{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid var(--line);border-radius:13px;background:#121b30;color:white;text-align:left}.quick .qico{width:40px;height:40px;border-radius:12px;background:#8b5cf622;color:#b69cff;display:grid;place-items:center;font-size:20px}.quick strong{display:block;font-size:12px}.quick small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.list-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid #26304a}.list-row:last-child{border-bottom:0}.mini-avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#57418b,#1e2946);font-size:15px}.list-row strong{display:block;font-size:11px}.list-row small{color:var(--muted);font-size:10px}.list-row .right{margin-left:auto;text-align:right;color:#b69cff;font-size:11px}.play-layout{grid-template-columns:repeat(3,minmax(0,1fr))}.play-card{border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#17213b,#10172a);padding:18px;text-align:left;color:white;min-height:158px;display:flex;flex-direction:column;justify-content:space-between}.play-card:hover{border-color:#8b5cf6;transform:translateY(-2px)}.play-card .big{font-size:27px;color:#b49aff}.play-card strong{display:block;font-size:14px}.play-card small{display:block;color:var(--muted);font-size:11px;margin-top:5px;line-height:1.5}.game-layout{display:grid;grid-template-columns:minmax(0,680px) minmax(250px,330px);gap:18px;align-items:start}.board-panel,.game-side{border:1px solid var(--line);border-radius:15px;background:#10182b;padding:14px}.opponent-row,.player-row{display:flex;align-items:center;gap:10px;padding:5px 2px 12px}.opponent-row .who,.player-row .who{flex:1}.who strong{display:block;font-size:12px}.who small{color:var(--muted);font-size:10px}.clock{background:#1b2742;border:1px solid #344363;border-radius:9px;padding:8px 12px;font-weight:800;font-variant-numeric:tabular-nums}.clock.active{background:#6d43dc;color:white;border-color:#9b7bff}.chessboard{width:100%;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));overflow:hidden;border-radius:7px;box-shadow:0 12px 35px #0008}.square{position:relative;display:grid;place-items:center;border:0;padding:0;min-width:0;min-height:0}.square.light{background:#d8d6e8}.square.dark{background:#6b5c8f}.square.selected{box-shadow:inset 0 0 0 4px #d6bcff}.square.target:after{content:'';width:24%;height:24%;border-radius:50%;background:#28194c88;position:absolute}.square.capture:after{content:'';position:absolute;inset:5%;border:5px solid #28194c88;border-radius:50%}.piece{font-family:'Segoe UI Symbol','Noto Sans Symbols 2',serif;font-size:clamp(24px,6vw,55px);line-height:1;z-index:1;user-select:none}.piece.white{color:#fff;text-shadow:0 1px 2px #222,1px 0 #555}.piece.black{color:#191526;text-shadow:0 1px 1px #fff8}.board-controls{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.board-controls button{flex:1;min-width:70px;border:1px solid #344363;background:#17213a;color:#e8eaff;border-radius:8px;padding:9px 8px;font-size:10px;font-weight:750}.game-side{display:grid;gap:13px}.game-side h3{font-size:13px;margin:0}.move-list{max-height:280px;overflow:auto;border:1px solid #293552;border-radius:9px;padding:8px;font-size:11px;color:#dfe3f4}.move-pair{display:grid;grid-template-columns:25px 1fr 1fr;padding:6px 3px;border-bottom:1px solid #26304a}.move-pair:last-child{border:0}.move-pair span:first-child{color:var(--muted)}.game-note{font-size:11px;color:var(--muted);line-height:1.5}.bot-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.bot{border:1px solid var(--line);border-radius:12px;background:#151e34;color:white;padding:12px;text-align:left}.bot.active{border-color:#a58bfa;background:#261d43}.bot strong{display:block;font-size:12px}.bot small{display:block;color:var(--muted);font-size:10px;margin-top:4px}.empty{border:1px dashed #394565;border-radius:14px;padding:28px;text-align:center;color:var(--muted);font-size:12px;line-height:1.6}.empty b{display:block;color:#e6e8f7;font-size:14px;margin-bottom:7px}.mobile-nav{display:none}
+@media(max-width:900px){.app{grid-template-columns:76px minmax(0,1fr)}.sidebar{padding:18px 9px}.brand{justify-content:center;padding:0}.brand .brand-text,.nav-label,.nav button .nav-text,.sidebar-bottom{display:none}.nav button{justify-content:center;padding:12px 5px}.nav button .ico{font-size:20px}.main{padding:0 18px 30px}.home-grid{grid-template-columns:1fr}.game-layout{grid-template-columns:minmax(0,1fr)}.game-side{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.app{display:block}.sidebar{display:none}.main{padding:0 13px 86px}.topbar{height:60px}.content{padding-top:20px}.welcome-row{align-items:flex-start;flex-direction:column}.welcome-row .primary{width:100%}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px}.stat strong{font-size:21px}.quick-grid{grid-template-columns:1fr 1fr}.play-layout{grid-template-columns:1fr 1fr}.play-card{min-height:135px;padding:13px}.game-side{grid-template-columns:1fr}.board-panel{padding:9px}.clock{padding:7px 9px}.mobile-nav{display:grid;position:fixed;z-index:10;bottom:0;left:0;right:0;grid-template-columns:repeat(5,1fr);padding:8px 5px calc(8px + env(safe-area-inset-bottom));background:#0b1121f2;border-top:1px solid #293452;backdrop-filter:blur(18px)}.mobile-nav button{border:0;background:transparent;color:#8f9bb9;display:grid;gap:3px;justify-items:center;padding:4px 1px}.mobile-nav button.active{color:#b69aff}.mobile-nav span{font-size:19px}.mobile-nav small{font-size:9px}.top-actions .user-pill .user-name{display:none}.bot-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="brand-mark">♞</div><div class="brand-text">WAYNE <span>CHESS</span></div></div>
+ <div><div class="nav-label">Play</div><nav class="nav">
+  <button class="active" data-page="home"><span class="ico">⌂</span><span class="nav-text">Home</span></button>
+  <button data-page="play"><span class="ico">♟</span><span class="nav-text">Play</span></button>
+  <button data-page="puzzles"><span class="ico">✧</span><span class="nav-text">Puzzles</span></button>
+  <button data-page="learn"><span class="ico">▤</span><span class="nav-text">Learn</span></button>
+  <button data-page="watch"><span class="ico">▷</span><span class="nav-text">Watch</span></button>
+ </nav></div>
+ <div><div class="nav-label">Community</div><nav class="nav">
+  <button data-page="players"><span class="ico">♙</span><span class="nav-text">Players</span></button>
+  <button data-page="events"><span class="ico">♜</span><span class="nav-text">Events</span></button>
+  <button data-page="news"><span class="ico">▧</span><span class="nav-text">News</span></button>
+ </nav></div>
+ <div class="sidebar-bottom"><strong>WAYNE CHESS PLUS</strong><p>More insights, deeper analysis and exclusive seasonal rewards.</p><button class="upgrade" data-page="plus">EXPLORE PLUS</button></div>
+</aside>
+<main class="main">
+ <header class="topbar"><div class="crumb" id="crumb">Home</div><div class="top-actions"><button class="icon-btn" aria-label="Notifications">♧</button><button class="icon-btn" aria-label="Settings" data-page="settings">⚙</button><button class="user-pill" data-page="profile"><span class="user-avatar">W</span><span class="user-name">Wayne</span>⌄</button></div></header>
+ <div class="content">
+ <section class="page active" id="page-home">
+  <div class="welcome-row"><div><div class="eyebrow">Your chess journey</div><h1>Good evening, Wayne.</h1><p>Ready to make your next great move?</p></div><button class="primary" data-page="play">＋ New game</button></div>
+  <div class="grid stats">
+   <div class="stat"><div class="label">Rapid rating</div><strong>1200</strong><small>◇ Provisional</small></div>
+   <div class="stat"><div class="label">Games played</div><strong id="games-count">0</strong><small>Start your first match</small></div>
+   <div class="stat"><div class="label">Win rate</div><strong>—</strong><small>Build your record</small></div>
+   <div class="stat"><div class="label">Daily streak</div><strong>0 days</strong><small>Play today to begin</small></div>
+  </div>
+  <div class="grid home-grid">
+   <div class="grid">
+    <div class="card"><div class="section-head"><h2>Jump back in</h2><a data-page="play">All modes →</a></div><div class="grid quick-grid">
+     <button class="quick" data-mode="bot"><span class="qico">♟</span><span><strong>Play a bot</strong><small>Practice at your pace</small></span></button>
+     <button class="quick" data-mode="local"><span class="qico">♔</span><span><strong>Pass & play</strong><small>Two players, one board</small></span></button>
+     <button class="quick" data-page="puzzles"><span class="qico">✧</span><span><strong>Solve a puzzle</strong><small>Train your tactics</small></span></button>
+     <button class="quick" data-page="learn"><span class="qico">▤</span><span><strong>Learn chess</strong><small>Improve step by step</small></span></button>
+    </div></div>
+    <div class="card"><div class="section-head"><h2>Daily challenge</h2><span class="eyebrow">Today</span></div><div class="list-row"><div class="mini-avatar">✧</div><div><strong>Sharpen your tactics</strong><small>Complete a puzzle to start your streak.</small></div><button class="secondary" data-page="puzzles">Start</button></div></div>
+   </div>
+   <div class="grid">
+    <div class="card"><div class="section-head"><h2>Recent games</h2><a data-page="profile">History →</a></div><div id="recent-games" class="empty"><b>Your board is waiting.</b>Your completed games will appear here.</div></div>
+    <div class="card"><div class="section-head"><h2>What's happening</h2><a data-page="events">Events →</a></div><div class="list-row"><div class="mini-avatar">♜</div><div><strong>Monthly season</strong><small>Season standings and rewards</small></div><span class="right">Soon</span></div><div class="list-row"><div class="mini-avatar">♙</div><div><strong>Find your rivals</strong><small>Player community</small></div><span class="right">Soon</span></div></div>
+   </div>
+  </div>
+ </section>
+ <section class="page" id="page-play"><div class="welcome-row"><div><div class="eyebrow">Choose your format</div><h1>Play chess</h1><p>Pick a game mode and get to the board.</p></div></div><div class="grid play-layout">
+  <button class="play-card" data-mode="bot"><span class="big">♟</span><span><strong>Play bots</strong><small>Challenge computer opponents across difficulty levels.</small></span></button>
+  <button class="play-card" data-mode="local"><span class="big">♔</span><span><strong>Pass & play</strong><small>Play a friend beside you on the same device.</small></span></button>
+  <button class="play-card" data-mode="online"><span class="big">♙</span><span><strong>Play online</strong><small>Online matchmaking and live clocks.</small></span></button>
+  <button class="play-card" data-mode="friend"><span class="big">⌁</span><span><strong>Play a friend</strong><small>Invite another player to a private game.</small></span></button>
+  <button class="play-card" data-mode="daily"><span class="big">◷</span><span><strong>Daily game</strong><small>Take your time with longer games.</small></span></button>
+  <button class="play-card" data-mode="custom"><span class="big">⚙</span><span><strong>Custom game</strong><small>Choose your own time control and side.</small></span></button>
+ </div><div class="card" style="margin-top:16px"><div class="section-head"><h2>Choose a bot</h2><span class="eyebrow">Offline practice</span></div><div class="bot-list" id="bot-list"></div></div></section>
+ <section class="page" id="page-game"><div class="welcome-row"><div><div class="eyebrow">Wayne Chess arena</div><h1 id="game-title">Practice game</h1><p id="game-subtitle">A new game is ready.</p></div><button class="secondary" data-page="play">← Back to play</button></div>
+  <div class="game-layout"><div class="board-panel"><div class="opponent-row"><div class="mini-avatar" id="opponent-avatar">♟</div><div class="who"><strong id="opponent-name">Wayne Chess Bot</strong><small id="opponent-level">Beginner · Computer</small></div><div class="clock" id="opponent-clock">10:00</div></div><div class="chessboard" id="board" aria-label="Chessboard"></div><div class="player-row"><div class="mini-avatar">W</div><div class="who"><strong>Wayne</strong><small>White · You</small></div><div class="clock active" id="player-clock">10:00</div></div><div class="board-controls"><button id="undo">↶ Undo</button><button id="flip">⇅ Flip</button><button id="new-game">＋ New game</button><button id="resign">⚑ Resign</button></div></div>
+   <aside class="game-side"><div class="card"><div class="section-head"><h3>Game status</h3><span class="eyebrow" id="move-number">MOVE 1</span></div><div id="game-status" class="game-note">White to move. Select a piece to see legal moves.</div></div><div class="card"><div class="section-head"><h3>Moves</h3><span class="eyebrow">LIVE</span></div><div class="move-list" id="move-list">Moves will appear here.</div></div><div class="card"><h3>Game settings</h3><p class="game-note">Board coordinates and legal move hints are enabled. Undo and flip are available during local games.</p><button class="secondary" id="sound-toggle" style="width:100%;margin-top:10px">Sound: Off</button></div></aside>
+  </div>
+ </section>
+ <section class="page" id="page-puzzles"><div class="welcome-row"><div><div class="eyebrow">Daily tactics</div><h1>Puzzles</h1><p>Build pattern recognition one position at a time.</p></div></div><div class="card"><div class="empty"><b>Daily puzzle coming soon</b>The puzzle arena will include daily tactics, hints, explanations, streaks and difficulty levels.</div></div></section>
+ <section class="page" id="page-learn"><div class="welcome-row"><div><div class="eyebrow">Improve your game</div><h1>Learn chess</h1><p>Structured lessons from the opening to the endgame.</p></div></div><div class="grid play-layout"><div class="card"><div class="eyebrow">01 · Foundations</div><h3>Chess basics</h3><p class="game-note">Piece movement, check, checkmate, castling and special moves.</p></div><div class="card"><div class="eyebrow">02 · Openings</div><h3>Opening principles</h3><p class="game-note">Control the centre, develop pieces and protect your king.</p></div><div class="card"><div class="eyebrow">03 · Tactics</div><h3>Winning patterns</h3><p class="game-note">Forks, pins, skewers, discovered attacks and mating nets.</p></div></div></section>
+ <section class="page" id="page-watch"><div class="welcome-row"><div><div class="eyebrow">Live chess</div><h1>Watch</h1><p>Follow games and learn from strong players.</p></div></div><div class="empty"><b>Broadcasts are coming</b>Live games, featured matches and tournament broadcasts will appear here.</div></section>
+ <section class="page" id="page-players"><div class="welcome-row"><div><div class="eyebrow">Community</div><h1>Players</h1><p>Find friends and discover new opponents.</p></div></div><div class="empty"><b>Your chess community</b>Friend search, online status, player profiles and challenges are planned for the online phase.</div></section>
+ <section class="page" id="page-events"><div class="welcome-row"><div><div class="eyebrow">Compete</div><h1>Events & tournaments</h1><p>Play for trophies, ratings and seasonal rewards.</p></div></div><div class="empty"><b>Next season loading</b>Daily, weekly and private tournaments will be added with online multiplayer.</div></section>
+ <section class="page" id="page-news"><div class="welcome-row"><div><div class="eyebrow">The chess world</div><h1>News</h1><p>Updates from Wayne Chess and the wider chess community.</p></div></div><div class="empty"><b>Newsroom coming soon</b>Featured stories, event updates and chess highlights will appear here.</div></section>
+ <section class="page" id="page-profile"><div class="welcome-row"><div><div class="eyebrow">Your account</div><h1>Wayne</h1><p>Player profile and progress.</p></div></div><div class="grid stats"><div class="stat"><div class="label">Rapid rating</div><strong>1200</strong></div><div class="stat"><div class="label">Games</div><strong id="profile-games">0</strong></div><div class="stat"><div class="label">Wins</div><strong>0</strong></div><div class="stat"><div class="label">Best streak</div><strong>0</strong></div></div><div class="empty"><b>Your profile grows with every game.</b>Match history, achievements, favourite openings and trophies will live here.</div></section>
+ <section class="page" id="page-plus"><div class="welcome-row"><div><div class="eyebrow">Wayne Chess Plus</div><h1>Play deeper.</h1><p>Premium analysis and exclusive seasonal content.</p></div></div><div class="empty"><b>Membership features are not active yet.</b>No payment or subscription is being collected.</div></section>
+ <section class="page" id="page-settings"><div class="welcome-row"><div><div class="eyebrow">Preferences</div><h1>Settings</h1><p>Personalise your Wayne Chess experience.</p></div></div><div class="card"><p class="game-note">Theme: Dark navy and purple · Sound: Off by default · Board orientation: White at bottom.</p></div></section>
+ </div>
 </main>
+</div>
+<nav class="mobile-nav"><button class="active" data-page="home"><span>⌂</span><small>Home</small></button><button data-page="play"><span>♟</span><small>Play</small></button><button data-page="puzzles"><span>✧</span><small>Puzzles</small></button><button data-page="learn"><span>▤</span><small>Learn</small></button><button data-page="profile"><span>♙</span><small>Profile</small></button></nav>
 <script type="module">
 import { Chess } from 'https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm';
-const game=new Chess();let selected=null,flipped=false,mode='person',botBusy=false,botName='Bot',playerColour='w',lastMove=null,boardStyle='classic',botTier='BEGINNERS',pieceStyle='3d';
-const $=s=>document.querySelector(s),board=$('#board'),status=$('#status'),turn=$('#turn'),hist=$('#history');
-const symbols={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟︎'};const pieceSets={classic:symbols,outline:{wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟'},modern:{wk:'♚',wq:'♛',wr:'▣',wb:'◈',wn:'◆',wp:'●',bk:'♔',bq:'♕',br:'▣',bb:'◈',bn:'◆',bp:'●'}};
-function show(which){$('#welcome').style.display=which==='welcome'?'flex':'none';$('#menu').classList.toggle('show',which==='menu');$('#game').classList.toggle('show',which==='game');$('#info').classList.toggle('show',which==='info');$('#bots').classList.toggle('show',which==='bots');if(which==='bots'){tierPage.hidden=true;botGroups.hidden=false}}
-$('#start').onclick=()=>show('menu');
-document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));
- const tab=b.dataset.tab;
- if(tab==='home'){show('menu');return}
- if(tab==='play'){show('menu');$('#menu').scrollIntoView({behavior:'smooth',block:'start'});return}
- const pages={
-  friends:['Friends & Online Players','Friend lists, player IDs, online status and challenges are part of the next social development phase.'],
-  tournaments:['Tournament Arena','Daily, weekly and private tournaments with leaderboards and seasonal prizes are planned for a later phase.'],
-  shop:['Wayne Chess Shop','Board themes, 2D and 3D pieces, avatars and earnable Chess Points will arrive with the rewards system.'],
-  profile:['Player Profile','Your rating, rank, match record, trophies, avatar and match history will be added as profile services are implemented.']
- };
- const p=pages[tab];$('#infoContent').innerHTML='<h2>'+p[0]+'</h2><div class="lesson"><p>'+p[1]+'</p><p><b>Coming in a future development phase.</b></p></div>';show('info');
-}));
-$('#gameBack').onclick=()=>show('menu');$('#infoBack').onclick=()=>show('menu');$('#botsBack').onclick=()=>show('menu');
-function openGame(which){mode=which;game.reset();selected=null;flipped=playerColour==='b';botBusy=false;lastMove=null;render();show('game');if(mode==='bot'&&playerColour==='b')setTimeout(botMove,500)}
-const tiers=[
-['BEGINNERS',['Shonia','Gakush','Winnie','Depark','Shan','Rebecca','Sidney','Ryan']],
-['INTERMEDIATE',['Bigi','Tash','Ricardo','Spike','Blade','Brillíant','Elisha','Gordon']],
-['MASTERS',['Marcel','Shantel','James','Bob','Lin','Omito']],
-['GRAND MASTERS',['Gukesh','Virat','Asha','Nepol','Einstein','Ding Liren','Fabiano','Hikaru','Arjun','Praggnanandhaa','Viswanathan']]
-];
-const botGroups=$('#botGroups'),tierPage=$('#tierPage'),tierProfiles=$('#tierProfiles');
-const portraitAssets=[
-  "https://mint.gg/free-3d-models/png/realistic-young-black-man.png?v=2026-12-09",
-  "https://mint.gg/free-3d-models/png/realistic-young-black-woman.png?v=2026-12-09",
-  "https://mint.gg/free-3d-models/png/realistic-young-indian-man.png?v=2026-12-09",
-  "https://mint.gg/free-3d-models/png/realistic-young-indian-woman.png?v=2026-12-09"
-];
-function portraitArt(name,index,tier){
- const key=Array.from(name).reduce((sum,ch)=>sum+ch.charCodeAt(0),index*7);
- const src=portraitAssets[key%portraitAssets.length];
- return '<img class="portrait-art portrait-3d" src="'+src+'" alt="3D character portrait for '+name+'" loading="lazy" referrerpolicy="no-referrer">';
-}
-function openTier(tier,names){botGroups.hidden=true;tierPage.hidden=false;$('#tierTitle').textContent=tier;tierProfiles.innerHTML='';names.forEach((name,index)=>{const b=document.createElement('button');b.className='profile';b.innerHTML='<div class="portrait-frame">'+portraitArt(name,index,tier)+'</div><strong>'+name+'</strong><small>'+(name==='MAGNUS'?'WORLD CHAMPION · ELITE':tier)+'</small>';b.onclick=()=>{botName=name;botTier=tier;openGame('bot')};tierProfiles.append(b)})}
-tiers.forEach(([tier,names],index)=>{const b=document.createElement('button');b.className='tier-card';b.innerHTML='<div class="avatar avatar-portrait">'+portraitArt(names[0],index,tier)+'</div><span><strong>'+tier+'</strong><small>'+names.length+' opponents · Tap to view players</small></span>';b.onclick=()=>openTier(tier,names);botGroups.append(b)});
-const champion=document.createElement('div');champion.className='tier';champion.innerHTML='<h3>WORLD CHAMPION CHALLENGE</h3>';const magnus=document.createElement('button');magnus.className='tier-card';magnus.innerHTML='<div class="avatar avatar-portrait">'+portraitArt('MAGNUS',17,'WORLD CHAMPION')+'</div><span><strong>MAGNUS</strong><small>One legendary opponent · Extreme difficulty</small></span>';magnus.onclick=()=>openTier('WORLD CHAMPION',['MAGNUS']);champion.append(magnus);botGroups.append(champion);
-$('#tierBack').onclick=()=>{tierPage.hidden=true;botGroups.hidden=false};
-document.querySelectorAll('[data-colour]').forEach(b=>b.onclick=()=>{playerColour=b.dataset.colour;document.querySelectorAll('[data-colour]').forEach(x=>x.classList.toggle('active',x===b));if(playerColour==='random')playerColour=Math.random()<.5?'w':'b'});
-const boardStyles=['classic','blue','wood','purple'],boardNames={classic:'Classic green',blue:'Ocean blue',wood:'Warm wood',purple:'Royal purple'};
-function cycleBoard(){boardStyle=boardStyles[(boardStyles.indexOf(boardStyle)+1)%boardStyles.length];$('#boardName').textContent=boardNames[boardStyle];const swatches={classic:['#e8dcc5','#71836f'],blue:['#d9e5ed','#52758e'],wood:['#ead1a7','#98704c'],purple:['#e6d9ef','#765b8f']};$('#boardPreview').style.background='linear-gradient(45deg,'+swatches[boardStyle][0]+' 25%,'+swatches[boardStyle][1]+' 25% 50%,'+swatches[boardStyle][0]+' 50% 75%,'+swatches[boardStyle][1]+' 75%)';applyBoardStyle()}
-$('#boardCycle').onclick=cycleBoard;
-$('#pieceOpen').onclick=()=>{$('#pieceDesigns').hidden=!$('#pieceDesigns').hidden};
-document.querySelectorAll('[data-piece]').forEach(b=>b.onclick=()=>{pieceStyle=b.dataset.piece;document.querySelectorAll('[data-piece]').forEach(x=>x.classList.toggle('active',x===b));board.classList.remove('pieces-outline','pieces-modern','pieces-3d');if(pieceStyle!=='classic')board.classList.add('pieces-'+pieceStyle);render()});
-function applyBoardStyle(){const palettes={classic:['#e8dcc5','#71836f'],blue:['#d9e5ed','#52758e'],wood:['#ead1a7','#98704c'],purple:['#e6d9ef','#765b8f']};const [l,d]=palettes[boardStyle];document.documentElement.style.setProperty('--sq-light',l);document.documentElement.style.setProperty('--sq-dark',d);document.querySelectorAll('.square').forEach((s,i)=>{s.style.backgroundColor=(Math.floor(i/8)+i%8)%2===0?l:d})}
-
-document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
- const m=b.dataset.mode;
- if(m==='person'){playerColour='w';openGame(m);return}if(m==='bot'){show('bots');return}
- let title='',body='';
- if(m==='learn'){title='Learn chess';body='<p>Start with the foundations:</p><ol><li><b>Goal:</b> checkmate the opponent’s king.</li><li><b>Piece movement:</b> learn how each piece moves.</li><li><b>Control the centre:</b> fight for the central squares.</li><li><b>Develop:</b> bring your knights and bishops into play.</li><li><b>King safety:</b> castle when it is sensible.</li></ol><p>Next lessons will add interactive examples and practice positions.</p>'}
- if(m==='gambits'){title='Learn gambits';body='<p>A gambit is an opening where a player offers material, often a pawn, to gain activity or attacking chances.</p><ul><li><b>King’s Gambit:</b> 1. e4 e5 2. f4</li><li><b>Queen’s Gambit:</b> 1. d4 d5 2. c4</li><li><b>Evans Gambit:</b> 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4</li><li><b>Scotch Gambit:</b> 1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4</li></ul><p>Choose a gambit to explore its ideas and typical plans in a future lesson.</p>'}
- if(m==='coach'){title='Play a coach';body='<p>Your chess coach will guide you through a position, explain candidate moves, and help you understand the plan.</p><p><b>Coach mode is being prepared.</b> For now, start with Learn chess or practise a game against the computer.</p>'}
- $('#infoContent').innerHTML='<h2>'+title+'</h2><div class="lesson">'+body+'</div>';show('info');
-});
-function render(){
- board.innerHTML='';const files=flipped?'hgfedcba':'abcdefgh',ranks=flipped?'12345678':'87654321';const legal=selected?game.moves({square:selected,verbose:true}):[];
- for(const rank of ranks)for(const file of files){const sq=file+rank,p=game.get(sq),el=document.createElement('button');el.className='square '+(((files.indexOf(file)+ranks.indexOf(rank))%2===0)?'light':'dark');el.setAttribute('aria-label',sq);
- if(sq===selected)el.classList.add('selected');if(lastMove&&sq===lastMove.from)el.classList.add('last-from');if(lastMove&&sq===lastMove.to)el.classList.add('last-to');if(game.isCheck()&&p&&p.type==='k'&&p.color===game.turn())el.classList.add('in-check');const move=legal.find(m=>m.to===sq);if(move)el.classList.add(p?'capture':'target');
- if(p){const span=document.createElement('span');span.className='piece '+(p.color==='w'?'white-piece':'black-piece');if(pieceStyle==='3d'){const art={k:'king',q:'queen',r:'rook',b:'bishop',n:'knight',p:'pawn'}[p.type];const images={king:'https://grab3d.com/m/chess-king/chess-king-3d-model.webp',queen:'https://grab3d.com/m/chess-queen/chess-queen-3d-model.webp',rook:'https://grab3d.com/m/chess-rook/chess-rook-3d-model.webp',bishop:'https://grab3d.com/m/chess-bishop/chess-bishop-3d-model.webp',knight:'https://grab3d.com/m/chess-knight/chess-knight-3d-model.webp',pawn:'https://grab3d.com/m/chess-pawn/chess-pawn-3d-model.webp'};span.classList.add('piece-3d');span.style.backgroundImage='url("'+images[art]+'")';span.setAttribute('aria-label',(p.color==='w'?'White ':'Black ')+art)}else{span.textContent=pieceSets[pieceStyle][p.color+p.type]}el.append(span)}
- if((!flipped&&file==='a')||(flipped&&file==='h')){const c=document.createElement('span');c.className='coords';c.textContent=rank;el.append(c)}
- el.addEventListener('click',()=>tap(sq));board.append(el)}
- applyBoardStyle();
- updateStatus();const sans=game.history();hist.innerHTML='';if(!sans.length){hist.innerHTML='<span>Your game starts here.</span>'}else{for(let i=0;i<sans.length;i+=2){const chip=document.createElement('span');chip.textContent=(i/2+1)+'. '+sans[i]+(sans[i+1]?'  '+sans[i+1]:'');if(i+2>=sans.length)chip.classList.add('latest');hist.append(chip)}hist.scrollLeft=hist.scrollWidth}
-}
-function updateStatus(){let s=game.turn()==='w'?'White':'Black';if(game.isCheckmate())status.textContent='Checkmate — '+(s==='White'?'Black':'White')+' wins';else if(game.isDraw())status.textContent='Game drawn';else status.textContent=s+' to move'+(game.isCheck()?' · Check':'');turn.textContent='MOVE '+game.moveNumber()+(mode==='bot'?' · VS '+botName:' · LOCAL')}
-function tap(sq){if(game.isGameOver()||botBusy||(mode==='bot'&&game.turn()!==(playerColour)))return;const p=game.get(sq);if(selected){const moves=game.moves({square:selected,verbose:true});const m=moves.find(x=>x.to===sq);if(m){const played=game.move({from:selected,to:sq,promotion:'q'});lastMove={from:played.from,to:played.to};selected=null;render();if(game.isCheck()){const kingSq=Object.keys(game.board()).length; if(navigator.vibrate)navigator.vibrate([90,45,90])}if(mode==='bot'&&!game.isGameOver())setTimeout(botMove,450);return}}if(p&&p.color===game.turn())selected=sq;else selected=null;render()}
-function botMove(){if(game.isGameOver()||mode!=='bot')return;botBusy=true;const moves=game.moves({verbose:true});if(moves.length){let chosen;if(botName==='MAGNUS'){chosen=searchBestMove(3)}else if(['MASTERS','GRAND MASTERS'].includes(botTier)){chosen=searchBestMove(1)}else if(botTier==='INTERMEDIATE'){chosen=moves[Math.floor(Math.random()*moves.length)]}else chosen=moves[Math.floor(Math.random()*moves.length)];const played=game.move(chosen);lastMove={from:played.from,to:played.to}}botBusy=false;selected=null;render();if(game.isCheck()&&navigator.vibrate)navigator.vibrate([90,45,90])}
-function evaluate(){const val={p:100,n:320,b:330,r:500,q:900,k:20000};let score=0;for(let r=0;r<8;r++)for(let f=0;f<8;f++){const p=game.board()[r][f];if(p)score+=(p.color==='w'?1:-1)*val[p.type]}return score*(game.turn()==='w'?1:-1)}
-function searchBestMove(depth){const moves=game.moves();if(!moves.length)return null;let best=moves[0],bestScore=-Infinity;for(const m of moves){game.move(m);const score=-minimax(depth-1,-Infinity,Infinity);game.undo();if(score>bestScore){bestScore=score;best=m}}return best}
-function minimax(depth,alpha,beta){if(depth===0||game.isGameOver())return evaluate();let best=-Infinity;for(const m of game.moves()){game.move(m);const score=-minimax(depth-1,-beta,-alpha);game.undo();best=Math.max(best,score);alpha=Math.max(alpha,score);if(alpha>=beta)break}return best}
-$('#undo').onclick=()=>{if(mode==='bot'){game.undo();if(game.turn()!==playerColour)game.undo()}else game.undo();selected=null;lastMove=null;render()};
-$('#reset').onclick=()=>{game.reset();selected=null;lastMove=null;render();if(mode==='bot'&&playerColour==='b')setTimeout(botMove,450)};$('#flip').onclick=()=>{flipped=!flipped;render()};
-show('welcome');
-</script></body></html>
-<!-- Wayne Chess 3D piece artwork: Grab3D CC0-1.0 models, rendered preview images. -->
+const $=s=>document.querySelector(s);let chess=new Chess(),selected=null,flipped=false,mode='local',botName='Shonia',botLevel='Beginner',busy=false,history=[],games=0,sound=false;
+const symbols={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟︎'};
+const bots=[['Shonia','Beginner'],['Gakush','Beginner'],['Winnie','Beginner'],['Bigi','Intermediate'],['Tash','Intermediate'],['Ricardo','Intermediate'],['Marcel','Master'],['Shantel','Master'],['James','Master']];
+const pages=['home','play','game','puzzles','learn','watch','players','events','news','profile','plus','settings'];
+function showPage(name){pages.forEach(p=>$('#page-'+p)?.classList.toggle('active',p===name));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===name));$('#crumb').textContent=name==='game'?'Play / Game':name.charAt(0).toUpperCase()+name.slice(1);window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{const m=b.dataset.mode;if(m==='online'||m==='friend'||m==='daily'||m==='custom'){showPage('play');return;}startGame(m);}));
+function renderBots(){const el=$('#bot-list');el.innerHTML='';bots.forEach(([name,level])=>{const b=document.createElement('button');b.className='bot'+(name===botName?' active':'');b.innerHTML='<strong>'+name+'</strong><small>'+level+' opponent</small>';b.onclick=()=>{botName=name;botLevel=level;renderBots();startGame('bot')};el.append(b)});}
+function startGame(m){mode=m;chess=new Chess();selected=null;flipped=false;busy=false;history=[];$('#game-title').textContent=m==='bot'?'Play vs '+botName:'Pass & play';$('#game-subtitle').textContent=m==='bot'?botLevel+' computer opponent · Local practice':'Two players on one device';$('#opponent-name').textContent=m==='bot'?botName:'Black';$('#opponent-level').textContent=m==='bot'?botLevel+' · Computer':'Local player';$('#opponent-avatar').textContent=m==='bot'?'♟':'B';renderBoard();renderMoves();showPage('game');}
+function squareName(i){return 'abcdefgh'[i%8]+(8-Math.floor(i/8));}
+function renderBoard(){const board=$('#board');board.innerHTML='';const files=flipped?[7,6,5,4,3,2,1,0]:[0,1,2,3,4,5,6,7],ranks=flipped?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0];const legal=selected?chess.moves({square:selected,verbose:true}):[];for(const rank of ranks){for(const file of files){const sq='abcdefgh'[file]+(rank+1),piece=chess.get(sq),b=document.createElement('button');const row=7-rank;b.className='square '+((row+file)%2===0?'light':'dark');if(selected===sq)b.classList.add('selected');const move=legal.find(x=>x.to===sq);if(move)b.classList.add(piece?'capture':'target');if(piece){const span=document.createElement('span');span.className='piece '+(piece.color==='w'?'white':'black');span.textContent=symbols[piece.color+piece.type];b.append(span);}b.setAttribute('aria-label',sq);b.onclick=()=>tapSquare(sq);board.append(b);}}}
+function tapSquare(sq){if(busy||chess.isGameOver()||(mode==='bot'&&chess.turn()==='b'))return;const p=chess.get(sq);if(selected){const move=chess.moves({square:selected,verbose:true}).find(m=>m.to===sq);if(move){const made=chess.move({from:selected,to:sq,promotion:'q'});history.push(made);selected=null;afterMove();if(mode==='bot'&&!chess.isGameOver())setTimeout(botMove,450);return;}}if(p&&p.color===chess.turn())selected=sq;else selected=null;renderBoard();}
+function botMove(){if(chess.isGameOver())return;busy=true;const moves=chess.moves({verbose:true});if(moves.length){let pick=moves[Math.floor(Math.random()*moves.length)];if(botLevel==='Master'){const captures=moves.filter(m=>m.captured);if(captures.length)pick=captures[Math.floor(Math.random()*captures.length)];}const m=chess.move({from:pick.from,to:pick.to,promotion:'q'});history.push(m);}busy=false;selected=null;afterMove();}
+function afterMove(){renderBoard();renderMoves();const status=chess.isCheckmate()?'Checkmate — '+(chess.turn()==='w'?'Black':'White')+' wins.':chess.isDraw()?'Game drawn.':(chess.turn()==='w'?'White':'Black')+' to move'+(chess.isCheck()?' · Check':'');$('#game-status').textContent=status;$('#move-number').textContent='MOVE '+chess.moveNumber();if(chess.isGameOver()){games++;$('#games-count').textContent=games;$('#profile-games').textContent=games;$('#recent-games').className='';$('#recent-games').innerHTML='<div class="list-row"><div class="mini-avatar">♟</div><div><strong>'+ (mode==='bot'?'vs '+botName:'Pass & play')+'</strong><small>'+status+'</small></div><span class="right">Just now</span></div>';}}
+function renderMoves(){const el=$('#move-list'),h=chess.history();if(!h.length){el.textContent='Moves will appear here.';return;}el.innerHTML='';for(let i=0;i<h.length;i+=2){const row=document.createElement('div');row.className='move-pair';row.innerHTML='<span>'+(Math.floor(i/2)+1)+'.</span><span>'+h[i]+'</span><span>'+(h[i+1]||'')+'</span>';el.append(row);}}
+$('#undo').onclick=()=>{if(!chess.history().length)return;chess.undo();if(mode==='bot'&&chess.turn()==='b')chess.undo();history=[];selected=null;afterMove();};
+$('#flip').onclick=()=>{flipped=!flipped;renderBoard();};
+$('#new-game').onclick=()=>startGame(mode);
+$('#resign').onclick=()=>{if(chess.isGameOver())return;$('#game-status').textContent='Game resigned. Start a new game to play again.';chess=new Chess();selected=null;renderBoard();renderMoves();};
+$('#sound-toggle').onclick=()=>{sound=!sound;$('#sound-toggle').textContent='Sound: '+(sound?'On':'Off');};
+renderBots();showPage('home');
+</script>
+</body></html>
