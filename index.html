@@ -4,54 +4,85 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#090b13"><title>Wayne Chess</title>
 <style>
-:root{color-scheme:dark;--bg:#090b13;--panel:#121827;--gold:#e5bd70;--muted:#8e9ab0}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#20253a 0%,var(--bg) 58%);color:#f5f1e8;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100svh;display:flex;justify-content:center}
-main{width:min(100%,560px);padding:22px 16px 30px;display:flex;flex-direction:column;gap:16px}
-header{display:flex;align-items:center;justify-content:space-between}.brand{font-size:25px;font-weight:800;letter-spacing:.04em}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
-.status{background:var(--panel);border:1px solid #2a3448;border-radius:14px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px}.status strong{font-size:14px}.turn{color:var(--gold);font-size:12px}
-.board-wrap{padding:8px;background:#151b29;border:1px solid #343d51;border-radius:14px;box-shadow:0 18px 55px #0008}
-#board{display:grid;grid-template-columns:repeat(8,1fr);overflow:hidden;border-radius:7px;aspect-ratio:1}
-.square{border:0;padding:0;display:grid;place-items:center;position:relative;aspect-ratio:1;min-width:0;touch-action:manipulation}
-.light{background:#e8dcc5}.dark{background:#71836f}
-.square.selected{box-shadow:inset 0 0 0 4px #e7bd68}
-.square.target:after{content:"";position:absolute;width:24%;height:24%;border-radius:50%;background:#253d2c99}
-.square.capture:after{width:82%;height:82%;background:transparent;border:5px solid #253d2c99}
-.piece{font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;font-size:clamp(26px,9vw,54px);line-height:1;z-index:1;filter:drop-shadow(0 1px 1px #0005);user-select:none}
-.white-piece{color:#fffdf5;text-shadow:0 1px 2px #252525,1px 0 #555}.black-piece{color:#171923;text-shadow:0 1px 1px #fff8}
-.coords{position:absolute;font-size:9px;font-weight:700;opacity:.7;left:4px;top:2px;color:#20251f}
-.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}.controls button{background:#1a2334;border:1px solid #344159;color:#f4efe5;border-radius:11px;padding:12px 8px;font-weight:650;font-size:13px}.controls button.primary{background:linear-gradient(135deg,#d9b36d,#9d753b);color:#16130d;border:0}
-.moves{background:var(--panel);border:1px solid #293448;border-radius:13px;padding:12px 14px;min-height:48px}.moves small{color:var(--muted);display:block;margin-bottom:6px}.moves div{font-size:13px;line-height:1.8;word-spacing:8px;color:#d8dce4}
-footer{text-align:center;color:#718096;font-size:11px}
+:root{color-scheme:dark;--bg:#090b13;--panel:#121827;--gold:#e5bd70;--muted:#9ba5b8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#25283a 0%,var(--bg) 62%);color:#f5f1e8;font-family:Georgia,serif;min-height:100svh}
+button{font:inherit;cursor:pointer}main{width:min(100%,560px);margin:auto;padding:22px 16px 30px;display:flex;flex-direction:column;gap:16px}
+.brand{font:800 24px system-ui;letter-spacing:.1em;text-align:center}.brand span{color:var(--gold)}.eyebrow{text-align:center;color:var(--gold);font:11px system-ui;letter-spacing:.28em;text-transform:uppercase}
+.welcome{min-height:calc(100svh - 52px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:20px}
+.hero-board{width:min(76vw,310px);aspect-ratio:1;border:8px solid #282b36;border-radius:8px;box-shadow:0 24px 65px #0009;display:grid;grid-template-columns:repeat(4,1fr);overflow:hidden;transform:rotate(-2deg)}
+.hero-board span{display:grid;place-items:center;font-size:clamp(34px,10vw,62px);background:#e8dcc5;color:#20202a}.hero-board span:nth-child(8n+2),.hero-board span:nth-child(8n+4),.hero-board span:nth-child(8n+5),.hero-board span:nth-child(8n+7){background:#71836f;color:#f8f1e4}
+.welcome h1{font:normal clamp(30px,8vw,42px) Georgia;margin:0}.welcome p{color:var(--muted);font:13px system-ui;letter-spacing:.08em;margin:0}
+.gold-btn{border:1px solid #f0d18e;background:linear-gradient(135deg,#e8c77f,#a77d43);color:#17130c;border-radius:4px;padding:15px 26px;font:700 14px system-ui;letter-spacing:.1em;box-shadow:0 8px 25px #0006}
+.menu{display:none;gap:12px}.menu.show{display:grid}.menu-title{text-align:center;font:normal 26px Georgia;margin:12px 0 8px}.menu-btn{display:flex;align-items:center;gap:15px;text-align:left;padding:16px;background:linear-gradient(110deg,#171d2a,#101521);border:1px solid #41404a;border-radius:7px;color:#f6f0e4;font:16px Georgia}.menu-btn .ico{width:36px;text-align:center;color:var(--gold);font-size:25px}.menu-btn small{display:block;color:var(--muted);font:11px system-ui;margin-top:4px}
+header{display:flex;align-items:center;justify-content:space-between}.status{background:var(--panel);border:1px solid #34394a;border-radius:8px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px}.turn{color:var(--gold);font:12px system-ui}
+.board-wrap{padding:8px;background:#151b29;border:1px solid #55505a;border-radius:8px;box-shadow:0 18px 55px #0008}
+#board{display:grid;grid-template-columns:repeat(8,1fr);overflow:hidden;border-radius:4px;aspect-ratio:1}
+.square{border:0;padding:0;display:grid;place-items:center;position:relative;aspect-ratio:1;min-width:0;touch-action:manipulation}.light{background:#e8dcc5}.dark{background:#71836f}.square.selected{box-shadow:inset 0 0 0 4px #e7bd68}.square.target:after{content:"";position:absolute;width:24%;height:24%;border-radius:50%;background:#253d2c99}.square.capture:after{width:82%;height:82%;background:transparent;border:5px solid #253d2c99}
+.piece{font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;font-size:clamp(26px,9vw,54px);line-height:1;z-index:1;filter:drop-shadow(0 1px 1px #0005);user-select:none}.white-piece{color:#fffdf5;text-shadow:0 1px 2px #252525,1px 0 #555}.black-piece{color:#171923;text-shadow:0 1px 1px #fff8}.coords{position:absolute;font:700 9px system-ui;opacity:.7;left:4px;top:2px;color:#20251f}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}.controls button,.plain-btn{background:#1a2334;border:1px solid #485064;color:#f4efe5;border-radius:7px;padding:12px 8px;font:600 13px system-ui}.moves,.lesson{background:var(--panel);border:1px solid #34394a;border-radius:8px;padding:12px 14px}.moves small{color:var(--muted);display:block;margin-bottom:6px;font:11px system-ui}.moves div{font:13px/1.8 system-ui;word-spacing:8px;color:#d8dce4}
+.panel{display:none;gap:14px}.panel.show{display:grid}.panel h2{text-align:center;font:normal 28px Georgia}.panel p,.panel li{font:14px/1.65 system-ui;color:#d0d4df}.back{background:none;border:0;color:var(--gold);text-align:left;padding:8px 0;font:13px system-ui}
+.game{display:none}.game.show{display:flex;flex-direction:column;gap:14px}
+footer{text-align:center;color:#718096;font:10px system-ui;letter-spacing:.12em}
 @media(min-width:480px){main{padding-top:30px}.piece{font-size:54px}}
 </style></head>
 <body><main>
-<header><div><div class="brand">WAYNE <span>CHESS</span></div><div class="sub">Think smart · Play bold</div></div><div style="font-size:28px">♞</div></header>
-<div class="status"><strong id="status">White to move</strong><span class="turn" id="turn">MOVE 1</span></div>
-<div class="board-wrap"><div id="board" aria-label="Chess board"></div></div>
-<div class="controls"><button id="undo">↶ Undo</button><button id="flip">⇅ Flip board</button><button class="primary" id="reset">New game</button></div>
-<section class="moves"><small>MOVE HISTORY</small><div id="history">Your game starts here.</div></section>
+<section class="welcome" id="welcome">
+ <div class="eyebrow">A timeless game of strategy</div>
+ <div class="brand">WAYNE <span>CHESS</span></div>
+ <div class="hero-board" aria-hidden="true"><span>♜</span><span>♞</span><span>♝</span><span>♛</span><span>♟</span><span>♟</span><span>♟</span><span>♟</span><span>♙</span><span>♙</span><span>♙</span><span>♙</span><span>♖</span><span>♘</span><span>♗</span><span>♕</span></div>
+ <h1>Welcome to Wayne Chess</h1><p>THINK SMART · PLAY BOLD</p>
+ <button class="gold-btn" id="start">TAP TO START</button>
+</section>
+<section class="menu" id="menu">
+ <div class="brand">WAYNE <span>CHESS</span></div><div class="eyebrow">Choose your next move</div><h2 class="menu-title">The game begins here</h2>
+ <button class="menu-btn" data-mode="bot"><span class="ico">♟</span><span>Play bots<small>Challenge the computer</small></span></button>
+ <button class="menu-btn" data-mode="person"><span class="ico">♔</span><span>Play in person<small>Two players, one board</small></span></button>
+ <button class="menu-btn" data-mode="learn"><span class="ico">♙</span><span>Learn chess<small>Build your skills from the basics</small></span></button>
+ <button class="menu-btn" data-mode="gambits"><span class="ico">♘</span><span>Learn gambits<small>Explore classic attacking openings</small></span></button>
+ <button class="menu-btn" data-mode="coach"><span class="ico">♕</span><span>Play a coach<small>Guided practice and tips</small></span></button>
+</section>
+<section class="panel" id="info"><button class="back" id="infoBack">← MAIN MENU</button><div id="infoContent"></div></section>
+<section class="game" id="game">
+ <button class="back" id="gameBack">← MAIN MENU</button>
+ <header><div><div class="brand">WAYNE <span>CHESS</span></div><div class="eyebrow">Classic board</div></div><div style="font-size:28px">♞</div></header>
+ <div class="status"><strong id="status">White to move</strong><span class="turn" id="turn">MOVE 1</span></div>
+ <div class="board-wrap"><div id="board" aria-label="Chess board"></div></div>
+ <div class="controls"><button id="undo">↶ Undo</button><button id="flip">⇅ Flip board</button><button id="reset">New game</button></div>
+ <section class="moves"><small>MOVE HISTORY</small><div id="history">Your game starts here.</div></section>
+</section>
 <footer>WAYNE CHESS · MOBILE EDITION</footer>
 </main>
 <script type="module">
 import { Chess } from 'https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm';
-const game=new Chess();let selected=null,flipped=false,history=[];
-const board=document.querySelector('#board'),status=document.querySelector('#status'),turn=document.querySelector('#turn'),hist=document.querySelector('#history');
+const game=new Chess();let selected=null,flipped=false,mode='person',botBusy=false;
+const $=s=>document.querySelector(s),board=$('#board'),status=$('#status'),turn=$('#turn'),hist=$('#history');
 const symbols={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟︎'};
+function show(which){$('#welcome').style.display=which==='welcome'?'flex':'none';$('#menu').classList.toggle('show',which==='menu');$('#game').classList.toggle('show',which==='game');$('#info').classList.toggle('show',which==='info')}
+$('#start').onclick=()=>show('menu');
+$('#gameBack').onclick=()=>show('menu');$('#infoBack').onclick=()=>show('menu');
+function openGame(which){mode=which;game.reset();selected=null;flipped=false;botBusy=false;render();show('game')}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+ const m=b.dataset.mode;
+ if(m==='person'||m==='bot'){openGame(m);return}
+ let title='',body='';
+ if(m==='learn'){title='Learn chess';body='<p>Start with the foundations:</p><ol><li><b>Goal:</b> checkmate the opponent’s king.</li><li><b>Piece movement:</b> learn how each piece moves.</li><li><b>Control the centre:</b> fight for the central squares.</li><li><b>Develop:</b> bring your knights and bishops into play.</li><li><b>King safety:</b> castle when it is sensible.</li></ol><p>Next lessons will add interactive examples and practice positions.</p>'}
+ if(m==='gambits'){title='Learn gambits';body='<p>A gambit is an opening where a player offers material, often a pawn, to gain activity or attacking chances.</p><ul><li><b>King’s Gambit:</b> 1. e4 e5 2. f4</li><li><b>Queen’s Gambit:</b> 1. d4 d5 2. c4</li><li><b>Evans Gambit:</b> 1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4</li><li><b>Scotch Gambit:</b> 1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4</li></ul><p>Choose a gambit to explore its ideas and typical plans in a future lesson.</p>'}
+ if(m==='coach'){title='Play a coach';body='<p>Your chess coach will guide you through a position, explain candidate moves, and help you understand the plan.</p><p><b>Coach mode is being prepared.</b> For now, start with Learn chess or practise a game against the computer.</p>'}
+ $('#infoContent').innerHTML='<h2>'+title+'</h2><div class="lesson">'+body+'</div>';show('info');
+});
 function render(){
- board.innerHTML='';const files=flipped?'hgfedcba':'abcdefgh',ranks=flipped?'12345678':'87654321';
- const legal=selected?game.moves({square:selected,verbose:true}):[];
+ board.innerHTML='';const files=flipped?'hgfedcba':'abcdefgh',ranks=flipped?'12345678':'87654321';const legal=selected?game.moves({square:selected,verbose:true}):[];
  for(const rank of ranks)for(const file of files){const sq=file+rank,p=game.get(sq),el=document.createElement('button');el.className='square '+(((files.indexOf(file)+ranks.indexOf(rank))%2===0)?'light':'dark');el.setAttribute('aria-label',sq);
  if(sq===selected)el.classList.add('selected');const move=legal.find(m=>m.to===sq);if(move)el.classList.add(p?'capture':'target');
  if(p){const span=document.createElement('span');span.className='piece '+(p.color==='w'?'white-piece':'black-piece');span.textContent=symbols[p.color+p.type];el.append(span)}
  if((!flipped&&file==='a')||(flipped&&file==='h')){const c=document.createElement('span');c.className='coords';c.textContent=rank;el.append(c)}
  el.addEventListener('click',()=>tap(sq));board.append(el)}
- updateStatus();
- const sans=game.history();if(!sans.length)hist.textContent='Your game starts here.';else{let out=[];for(let i=0;i<sans.length;i+=2)out.push((i/2+1)+'. '+sans[i]+(sans[i+1]?' '+sans[i+1]:''));hist.textContent=out.join('   ')}
+ updateStatus();const sans=game.history();if(!sans.length)hist.textContent='Your game starts here.';else{let out=[];for(let i=0;i<sans.length;i+=2)out.push((i/2+1)+'. '+sans[i]+(sans[i+1]?' '+sans[i+1]:''));hist.textContent=out.join('   ')}
 }
-function updateStatus(){let s=game.turn()==='w'?'White':'Black';if(game.isCheckmate())status.textContent='Checkmate — '+(s==='White'?'Black':'White')+' wins';else if(game.isDraw())status.textContent='Game drawn';else status.textContent=s+' to move'+(game.isCheck()?' · Check':'');turn.textContent='MOVE '+game.moveNumber()}
-function tap(sq){if(game.isGameOver())return;const p=game.get(sq);if(selected){const moves=game.moves({square:selected,verbose:true});const m=moves.find(x=>x.to===sq);if(m){game.move({from:selected,to:sq,promotion:'q'});selected=null;render();return}}if(p&&p.color===game.turn())selected=sq;else selected=null;render()}
-document.querySelector('#undo').onclick=()=>{game.undo();selected=null;render()};
-document.querySelector('#reset').onclick=()=>{game.reset();selected=null;render()};
-document.querySelector('#flip').onclick=()=>{flipped=!flipped;render()};
-render();
+function updateStatus(){let s=game.turn()==='w'?'White':'Black';if(game.isCheckmate())status.textContent='Checkmate — '+(s==='White'?'Black':'White')+' wins';else if(game.isDraw())status.textContent='Game drawn';else status.textContent=s+' to move'+(game.isCheck()?' · Check':'');turn.textContent='MOVE '+game.moveNumber()+(mode==='bot'?' · VS BOT':' · LOCAL')}
+function tap(sq){if(game.isGameOver()||botBusy||(mode==='bot'&&game.turn()==='b'))return;const p=game.get(sq);if(selected){const moves=game.moves({square:selected,verbose:true});const m=moves.find(x=>x.to===sq);if(m){game.move({from:selected,to:sq,promotion:'q'});selected=null;render();if(mode==='bot'&&!game.isGameOver())setTimeout(botMove,450);return}}if(p&&p.color===game.turn())selected=sq;else selected=null;render()}
+function botMove(){if(game.isGameOver()||mode!=='bot')return;botBusy=true;const moves=game.moves();if(moves.length){const move=moves[Math.floor(Math.random()*moves.length)];game.move(move)}botBusy=false;selected=null;render()}
+$('#undo').onclick=()=>{if(mode==='bot'){game.undo();if(game.turn()==='b')game.undo()}else game.undo();selected=null;render()};
+$('#reset').onclick=()=>{game.reset();selected=null;render()};$('#flip').onclick=()=>{flipped=!flipped;render()};
+show('welcome');
 </script></body></html>
