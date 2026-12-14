@@ -22,6 +22,13 @@
 .welcome-piece-king{height:91%;width:57%;left:5%;bottom:8%}
 .welcome-piece-queen{height:76%;width:48%;right:1%;bottom:8%;filter:drop-shadow(0 12px 12px #000b) drop-shadow(0 0 13px #a98de933)}
 @media(max-width:620px){.home-hero-welcome{min-height:190px;padding:10px 0 14px;gap:0;margin-bottom:19px}.home-hero-welcome .home-hero-copy{max-width:65%;flex:0 0 65%}.home-hero-welcome .home-hero-copy h1{font-size:clamp(23px,6.5vw,33px);line-height:1.2}.home-hero-welcome .home-hero-actions{margin-top:16px}.welcome-board-scene{width:42%;height:180px;flex-basis:42%;margin-left:-7%}.welcome-piece-king{height:88%;width:62%;left:0}.welcome-piece-queen{height:73%;width:52%;right:-3%}}
+
+/* Distant, partially visible chessboard backdrop beneath the home choices */
+#page-home{position:relative;isolation:isolate;overflow:hidden}
+#page-home:before{content:"";position:absolute;z-index:-1;pointer-events:none;top:265px;left:-24%;width:148%;height:900px;border-radius:50%;background:repeating-conic-gradient(from 0deg,#b7a98f 0% 25%,#4b4560 0% 50%) 50%/150px 150px;transform:perspective(760px) rotateX(63deg) rotateZ(-12deg) scale(1.08);transform-origin:top center;opacity:.19;filter:blur(.55px);mask-image:linear-gradient(to bottom,transparent 0%,#000 14%,#000 48%,transparent 88%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 14%,#000 48%,transparent 88%)}
+#page-home .home-section-head,#page-home .home-mode-grid,#page-home .home-lower-grid{position:relative;z-index:1}
+@media(max-width:620px){#page-home:before{top:225px;left:-55%;width:210%;height:850px;background-size:112px 112px;opacity:.17;transform:perspective(620px) rotateX(64deg) rotateZ(-12deg) scale(1.06);mask-image:linear-gradient(to bottom,transparent 0%,#000 13%,#000 50%,transparent 88%);-webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 13%,#000 50%,transparent 88%)}}
+
 </style>
 </head>
 <body>
