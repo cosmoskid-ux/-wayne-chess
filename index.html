@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090b13"><title>Wayne Chess</title>
+<style>
+:root{color-scheme:dark;--bg:#090b13;--panel:#121827;--gold:#e5bd70;--muted:#8e9ab0}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#20253a 0%,var(--bg) 58%);color:#f5f1e8;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100svh;display:flex;justify-content:center}
+main{width:min(100%,560px);padding:22px 16px 30px;display:flex;flex-direction:column;gap:16px}
+header{display:flex;align-items:center;justify-content:space-between}.brand{font-size:25px;font-weight:800;letter-spacing:.04em}.brand span{color:var(--gold)}.sub{color:var(--muted);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.status{background:var(--panel);border:1px solid #2a3448;border-radius:14px;padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:10px}.status strong{font-size:14px}.turn{color:var(--gold);font-size:12px}
+.board-wrap{padding:8px;background:#151b29;border:1px solid #343d51;border-radius:14px;box-shadow:0 18px 55px #0008}
+#board{display:grid;grid-template-columns:repeat(8,1fr);overflow:hidden;border-radius:7px;aspect-ratio:1}
+.square{border:0;padding:0;display:grid;place-items:center;position:relative;aspect-ratio:1;min-width:0;touch-action:manipulation}
+.light{background:#e8dcc5}.dark{background:#71836f}
+.square.selected{box-shadow:inset 0 0 0 4px #e7bd68}
+.square.target:after{content:"";position:absolute;width:24%;height:24%;border-radius:50%;background:#253d2c99}
+.square.capture:after{width:82%;height:82%;background:transparent;border:5px solid #253d2c99}
+.piece{font-family:"Segoe UI Symbol","Noto Sans Symbols 2",serif;font-size:clamp(26px,9vw,54px);line-height:1;z-index:1;filter:drop-shadow(0 1px 1px #0005);user-select:none}
+.white-piece{color:#fffdf5;text-shadow:0 1px 2px #252525,1px 0 #555}.black-piece{color:#171923;text-shadow:0 1px 1px #fff8}
+.coords{position:absolute;font-size:9px;font-weight:700;opacity:.7;left:4px;top:2px;color:#20251f}
+.controls{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px}.controls button{background:#1a2334;border:1px solid #344159;color:#f4efe5;border-radius:11px;padding:12px 8px;font-weight:650;font-size:13px}.controls button.primary{background:linear-gradient(135deg,#d9b36d,#9d753b);color:#16130d;border:0}
+.moves{background:var(--panel);border:1px solid #293448;border-radius:13px;padding:12px 14px;min-height:48px}.moves small{color:var(--muted);display:block;margin-bottom:6px}.moves div{font-size:13px;line-height:1.8;word-spacing:8px;color:#d8dce4}
+footer{text-align:center;color:#718096;font-size:11px}
+@media(min-width:480px){main{padding-top:30px}.piece{font-size:54px}}
+</style></head>
+<body><main>
+<header><div><div class="brand">WAYNE <span>CHESS</span></div><div class="sub">Think smart · Play bold</div></div><div style="font-size:28px">♞</div></header>
+<div class="status"><strong id="status">White to move</strong><span class="turn" id="turn">MOVE 1</span></div>
+<div class="board-wrap"><div id="board" aria-label="Chess board"></div></div>
+<div class="controls"><button id="undo">↶ Undo</button><button id="flip">⇅ Flip board</button><button class="primary" id="reset">New game</button></div>
+<section class="moves"><small>MOVE HISTORY</small><div id="history">Your game starts here.</div></section>
+<footer>WAYNE CHESS · MOBILE EDITION</footer>
+</main>
+<script type="module">
+import { Chess } from 'https://cdn.jsdelivr.net/npm/chess.js@1.4.0/+esm';
+const game=new Chess();let selected=null,flipped=false,history=[];
+const board=document.querySelector('#board'),status=document.querySelector('#status'),turn=document.querySelector('#turn'),hist=document.querySelector('#history');
+const symbols={wk:'♔',wq:'♕',wr:'♖',wb:'♗',wn:'♘',wp:'♙',bk:'♚',bq:'♛',br:'♜',bb:'♝',bn:'♞',bp:'♟︎'};
+function render(){
+ board.innerHTML='';const files=flipped?'hgfedcba':'abcdefgh',ranks=flipped?'12345678':'87654321';
+ const legal=selected?game.moves({square:selected,verbose:true}):[];
+ for(const rank of ranks)for(const file of files){const sq=file+rank,p=game.get(sq),el=document.createElement('button');el.className='square '+(((files.indexOf(file)+ranks.indexOf(rank))%2===0)?'light':'dark');el.setAttribute('aria-label',sq);
+ if(sq===selected)el.classList.add('selected');const move=legal.find(m=>m.to===sq);if(move)el.classList.add(p?'capture':'target');
+ if(p){const span=document.createElement('span');span.className='piece '+(p.color==='w'?'white-piece':'black-piece');span.textContent=symbols[p.color+p.type];el.append(span)}
+ if((!flipped&&file==='a')||(flipped&&file==='h')){const c=document.createElement('span');c.className='coords';c.textContent=rank;el.append(c)}
+ el.addEventListener('click',()=>tap(sq));board.append(el)}
+ updateStatus();
+ const sans=game.history();if(!sans.length)hist.textContent='Your game starts here.';else{let out=[];for(let i=0;i<sans.length;i+=2)out.push((i/2+1)+'. '+sans[i]+(sans[i+1]?' '+sans[i+1]:''));hist.textContent=out.join('   ')}
+}
+function updateStatus(){let s=game.turn()==='w'?'White':'Black';if(game.isCheckmate())status.textContent='Checkmate — '+(s==='White'?'Black':'White')+' wins';else if(game.isDraw())status.textContent='Game drawn';else status.textContent=s+' to move'+(game.isCheck()?' · Check':'');turn.textContent='MOVE '+game.moveNumber()}
+function tap(sq){if(game.isGameOver())return;const p=game.get(sq);if(selected){const moves=game.moves({square:selected,verbose:true});const m=moves.find(x=>x.to===sq);if(m){game.move({from:selected,to:sq,promotion:'q'});selected=null;render();return}}if(p&&p.color===game.turn())selected=sq;else selected=null;render()}
+document.querySelector('#undo').onclick=()=>{game.undo();selected=null;render()};
+document.querySelector('#reset').onclick=()=>{game.reset();selected=null;render()};
+document.querySelector('#flip').onclick=()=>{flipped=!flipped;render()};
+render();
+</script></body></html>
