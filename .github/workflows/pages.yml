@@ -29,6 +29,10 @@ jobs:
         with:
           path: .
           retention-days: 1
+      # GitHub's artifact listing can lag behind the upload completion event.
+      # Give the Actions artifact API time to index this run's Pages artifact.
+      - name: Wait for artifact indexing
+        run: sleep 15
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
